@@ -2,10 +2,6 @@
 
 <img width="100%" src="assets/hero.svg" alt="Soumojit Sarkar — data science, machine learning, GenAI"/>
 
-<br/>
-
-[**About**](#about) &nbsp;·&nbsp; [**Work**](#selected-work) &nbsp;·&nbsp; [**Stack**](#stack) &nbsp;·&nbsp; [**Activity**](#activity) &nbsp;·&nbsp; [**Connect**](#connect)
-
 </div>
 
 ---
