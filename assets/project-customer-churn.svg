@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-labelledby="ct cd">
+<title id="ct">Customer Churn Intelligence — DATA SCIENCE · BUSINESS ANALYTICS</title>
+<desc id="cd">SQL KPIs, root-cause analysis and an XGBoost model behind a live churn dashboard. ● Live demo · 90% accuracy · 0.86 ROC-AUC · Power BI. Python · MySQL · XGBoost · Power BI · Streamlit</desc>
+<style>
+.bob-a { animation: bob 4.5s ease-in-out infinite; }
+.tw1 { animation: tw 3.5s ease-in-out infinite; }
+.tw2 { animation: tw 4.2s ease-in-out -1.4s infinite; }
+.tw3 { animation: tw 3.9s ease-in-out -2.3s infinite; }
+.dash { animation: dash 12s linear infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes tw { 0%,100% { opacity: .22; } 50% { opacity: 1; } }
+@keyframes dash { to { stroke-dashoffset: -180; } }
+@media (prefers-reduced-motion: reduce) { .bob-a,.tw1,.tw2,.tw3,.dash { animation: none !important; } }
+</style>
+<defs>
+<clipPath id="clip"><rect width="1200" height="316" rx="26"/></clipPath>
+
+<linearGradient id="chBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9ED"/><stop offset=".55" stop-color="#FFF1D9"/><stop offset="1" stop-color="#FFE4C0"/></linearGradient>
+<radialGradient id="chHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="chCoralGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FB7185" stop-opacity=".4"/><stop offset=".6" stop-color="#FB7185" stop-opacity=".1"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/></radialGradient>
+<linearGradient id="chTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FFE9C8"/></linearGradient>
+<linearGradient id="chTopSideL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CB93"/><stop offset="1" stop-color="#D99A4E"/></linearGradient>
+<linearGradient id="chTopSideR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A4E"/><stop offset="1" stop-color="#B86C2A"/></linearGradient>
+<linearGradient id="chBarTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7D6"/><stop offset="1" stop-color="#FDE68A"/></linearGradient>
+<linearGradient id="chBarL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+<linearGradient id="chBarR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient>
+<linearGradient id="chCoralTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE4E6"/><stop offset="1" stop-color="#FDA4AF"/></linearGradient>
+<linearGradient id="chCoralL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="chCoralR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#9F1239"/></linearGradient>
+<filter id="chBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="chShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#9A3412" flood-opacity=".25"/></filter>
+<filter id="chDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="chDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#C77B36" opacity=".5"/></pattern>
+
+</defs>
+<g clip-path="url(#clip)">
+
+<rect width="1200" height="316" fill="url(#chBg)"/>
+<rect width="1200" height="316" fill="url(#chDots)" opacity=".38"/>
+<circle cx="1138" cy="308" r="220" fill="url(#chCoralGlow)" opacity=".35"/>
+
+<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#F6E4CD" fill-opacity=".6">05</text>
+
+<circle cx="958" cy="160" r="235" fill="url(#chHalo)"/>
+<circle cx="1090" cy="92" r="165" fill="url(#chCoralGlow)" opacity=".55"/>
+
+<ellipse cx="958" cy="334" rx="166" ry="16" fill="#9A3412" opacity=".26" filter="url(#chBlur)"/>
+<ellipse cx="958" cy="250" rx="178" ry="88" fill="#F59E0B" opacity=".13" filter="url(#chBlur)"/>
+<polygon points="800,248 958,318 958,328 800,258" fill="url(#chTopSideL)" stroke="#C77B36" stroke-opacity=".45" stroke-width="1"/>
+<polygon points="958,318 1116,248 1116,258 958,328" fill="url(#chTopSideR)" stroke="#C77B36" stroke-opacity=".45" stroke-width="1"/>
+<polygon points="958,178 1116,248 958,318 800,248" fill="url(#chTop)" stroke="#D9A45B" stroke-opacity=".7" stroke-width="1.2"/>
+<line x1="826.3" y1="236.3" x2="984.3" y2="306.3" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="826.3" y1="259.7" x2="984.3" y2="189.7" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="852.7" y1="224.7" x2="1010.7" y2="294.7" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="852.7" y1="271.3" x2="1010.7" y2="201.3" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="879.0" y1="213.0" x2="1037.0" y2="283.0" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="879.0" y1="283.0" x2="1037.0" y2="213.0" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="905.3" y1="201.3" x2="1063.3" y2="271.3" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="905.3" y1="294.7" x2="1063.3" y2="224.7" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="931.7" y1="189.7" x2="1089.7" y2="259.7" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/><line x1="931.7" y1="306.3" x2="1089.7" y2="236.3" stroke="#C77B36" stroke-opacity=".22" stroke-width="1.0"/>
+<line x1="879.0" y1="213.0" x2="1037.0" y2="283.0" stroke="#C77B36" stroke-opacity=".38" stroke-width="1.2"/><line x1="879.0" y1="283.0" x2="1037.0" y2="213.0" stroke="#C77B36" stroke-opacity=".38" stroke-width="1.2"/>
+
+
+<g transform="rotate(-10 956 214)">
+  <g><animateTransform attributeName="transform" type="rotate" from="0 956 214" to="360 956 214" dur="24s" repeatCount="indefinite"/>
+    <ellipse class="dash" cx="956" cy="214" rx="148" ry="52" fill="none" stroke="#0F766E" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="4 10"/>
+  </g>
+  <g><animateMotion dur="10s" begin="-2s" repeatCount="indefinite" path="M 808 214 A 148 52 0 1 1 1104 214 A 148 52 0 1 1 808 214"/><circle r="3.4" fill="#0F766E" filter="url(#chDot)"/></g>
+  <g><animateMotion dur="10s" begin="-7s" repeatCount="indefinite" path="M 808 214 A 148 52 0 1 1 1104 214 A 148 52 0 1 1 808 214"/><circle r="2.8" fill="#F59E0B" filter="url(#chDot)"/></g>
+</g>
+
+<ellipse cx="856" cy="262" rx="30" ry="8" fill="#9A3412" opacity=".16" filter="url(#chBlur)"/><polygon points="856.0,222.0 876.0,212.0 876.0,250.0 856.0,260.0" fill="url(#chBarR)" stroke="#C77B36" stroke-width="0.8" /><polygon points="836.0,212.0 856.0,222.0 856.0,260.0 836.0,250.0" fill="url(#chBarL)" stroke="#C77B36" stroke-width="0.8" /><polygon points="856.0,202.0 876.0,212.0 856.0,222.0 836.0,212.0" fill="url(#chBarTop)" stroke="#C77B36" stroke-width="0.8" /><line x1="839" y1="216.0" x2="873" y2="216.0" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/><ellipse cx="902" cy="251" rx="30" ry="8" fill="#9A3412" opacity=".16" filter="url(#chBlur)"/><polygon points="902.0,187.0 922.0,177.0 922.0,239.0 902.0,249.0" fill="url(#chBarR)" stroke="#C77B36" stroke-width="0.8" /><polygon points="882.0,177.0 902.0,187.0 902.0,249.0 882.0,239.0" fill="url(#chBarL)" stroke="#C77B36" stroke-width="0.8" /><polygon points="902.0,167.0 922.0,177.0 902.0,187.0 882.0,177.0" fill="url(#chBarTop)" stroke="#C77B36" stroke-width="0.8" /><line x1="885" y1="181.0" x2="919" y2="181.0" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/><ellipse cx="948" cy="240" rx="30" ry="8" fill="#9A3412" opacity=".16" filter="url(#chBlur)"/><polygon points="948.0,188.0 968.0,178.0 968.0,228.0 948.0,238.0" fill="url(#chBarR)" stroke="#C77B36" stroke-width="0.8" /><polygon points="928.0,178.0 948.0,188.0 948.0,238.0 928.0,228.0" fill="url(#chBarL)" stroke="#C77B36" stroke-width="0.8" /><polygon points="948.0,168.0 968.0,178.0 948.0,188.0 928.0,178.0" fill="url(#chBarTop)" stroke="#C77B36" stroke-width="0.8" /><line x1="931" y1="182.0" x2="965" y2="182.0" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/><ellipse cx="994" cy="229" rx="30" ry="8" fill="#9A3412" opacity=".16" filter="url(#chBlur)"/><polygon points="994.0,173.0 1014.0,163.0 1014.0,217.0 994.0,227.0" fill="url(#chBarR)" stroke="#C77B36" stroke-width="0.8" /><polygon points="974.0,163.0 994.0,173.0 994.0,227.0 974.0,217.0" fill="url(#chBarL)" stroke="#C77B36" stroke-width="0.8" /><polygon points="994.0,153.0 1014.0,163.0 994.0,173.0 974.0,163.0" fill="url(#chBarTop)" stroke="#C77B36" stroke-width="0.8" /><line x1="977" y1="167.0" x2="1011" y2="167.0" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/><ellipse cx="1040" cy="220" rx="30" ry="8" fill="#9A3412" opacity=".16" filter="url(#chBlur)"/><polygon points="1040.0,152.0 1060.0,142.0 1060.0,208.0 1040.0,218.0" fill="url(#chBarR)" stroke="#C77B36" stroke-width="0.8" /><polygon points="1020.0,142.0 1040.0,152.0 1040.0,218.0 1020.0,208.0" fill="url(#chBarL)" stroke="#C77B36" stroke-width="0.8" /><polygon points="1040.0,132.0 1060.0,142.0 1040.0,152.0 1020.0,142.0" fill="url(#chBarTop)" stroke="#C77B36" stroke-width="0.8" /><line x1="1023" y1="146.0" x2="1057" y2="146.0" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/>
+
+<circle cx="994" cy="108" r="58" fill="url(#chCoralGlow)"/>
+<g class="bob-a">
+  <line x1="994" y1="151" x2="994" y2="134" stroke="#E11D48" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <polygon points="994.0,105.0 1014.0,95.0 1014.0,121.0 994.0,131.0" fill="url(#chCoralR)" stroke="#FDA4AF" stroke-width="0.9" /><polygon points="974.0,95.0 994.0,105.0 994.0,131.0 974.0,121.0" fill="url(#chCoralL)" stroke="#FDA4AF" stroke-width="0.9" /><polygon points="994.0,85.0 1014.0,95.0 994.0,105.0 974.0,95.0" fill="url(#chCoralTop)" stroke="#FDA4AF" stroke-width="0.9" />
+  <g filter="url(#chShadow)">
+    <rect x="1012" y="58" width="70" height="24" rx="8" fill="#9F1239"/>
+    <text x="1047" y="74" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="12" font-weight="700" fill="#FFE4E6">churn</text>
+  </g>
+</g>
+
+
+<g class="tw1"><path d="M782 76 l0 -12 M776 70 l12 0" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="tw2"><path d="M1138 50 l0 -12 M1132 44 l12 0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="tw3"><path d="M790 296 l0 -11 M784.5 290.5 l11 0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="tw2"><circle cx="1148" cy="190" r="3" fill="#F59E0B"/></g>
+<g class="tw1"><circle cx="886" cy="42" r="2.6" fill="#C2410C"/></g>
+<g class="tw3"><circle cx="1104" cy="292" r="2.6" fill="#0F766E"/></g>
+
+
+<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#C2410C"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#C2410C">DATA SCIENCE · BUSINESS ANALYTICS</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="42" font-weight="800" letter-spacing="-1.4" fill="#1C1917">Customer Churn Intelligence</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#57534E">SQL KPIs, root-cause analysis and an XGBoost model</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#57534E">behind a live churn dashboard.</text><rect x="64" y="222" width="129" height="36" rx="11" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/><text x="128.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#ECFDF5">● Live demo</text><rect x="203" y="222" width="138" height="36" rx="11" fill="#FFFDF6" stroke="#E6C79E" stroke-width="1.2"/><text x="272.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#57534E">90% accuracy</text><rect x="351" y="222" width="138" height="36" rx="11" fill="#FFFDF6" stroke="#E6C79E" stroke-width="1.2"/><text x="420.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#57534E">0.86 ROC-AUC</text><rect x="499" y="222" width="102" height="36" rx="11" fill="#FFFDF6" stroke="#E6C79E" stroke-width="1.2"/><text x="550.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#57534E">Power BI</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#8A4B24">Python · MySQL · XGBoost · Power BI · Streamlit</text>
+</g>
+<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#EACCA8" stroke-width="1.5"/>
+</svg>

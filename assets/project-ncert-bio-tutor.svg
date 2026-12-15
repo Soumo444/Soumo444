@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-labelledby="ct cd">
+<title id="ct">NCERT Bio Tutor — GENERATIVE AI · RAG</title>
+<desc id="cd">A RAG study assistant that answers from 14 NCERT Biology books — with chapter and page citations. ● Live demo · 706 chunks · hit@6 1.00 · MRR 0.974. FastAPI · ChromaDB · Gemini embeddings · Groq + Gemini</desc>
+<style>
+.bob-a { animation: bob 4.6s ease-in-out infinite; }
+.bob-b { animation: bob 5.4s ease-in-out -1.8s infinite; }
+.bob-c { animation: bob 4.2s ease-in-out -2.7s infinite; }
+.tw1 { animation: tw 3.4s ease-in-out infinite; }
+.tw2 { animation: tw 4.3s ease-in-out -1.5s infinite; }
+.tw3 { animation: tw 3.9s ease-in-out -2.4s infinite; }
+.dash { animation: dash 14s linear infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes tw { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes dash { to { stroke-dashoffset: -200; } }
+@media (prefers-reduced-motion: reduce) { .bob-a,.bob-b,.bob-c,.tw1,.tw2,.tw3,.dash { animation: none !important; } }
+</style>
+<defs>
+<clipPath id="clip"><rect width="1200" height="316" rx="26"/></clipPath>
+
+<linearGradient id="nBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#051718"/><stop offset=".55" stop-color="#082122"/><stop offset="1" stop-color="#0D3132"/></linearGradient>
+<radialGradient id="nGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".34"/><stop offset=".55" stop-color="#0F766E" stop-opacity=".12"/><stop offset="1" stop-color="#0F766E" stop-opacity="0"/></radialGradient>
+<radialGradient id="nWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD60A" stop-opacity=".18"/><stop offset="1" stop-color="#FFD60A" stop-opacity="0"/></radialGradient>
+<linearGradient id="nPageL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E4BD"/><stop offset=".55" stop-color="#FFF7E0"/><stop offset="1" stop-color="#FFFDF6"/></linearGradient>
+<linearGradient id="nPageR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#FFF7E0"/><stop offset="1" stop-color="#F0DEB2"/></linearGradient>
+<linearGradient id="nSpine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6D35" stop-opacity="0"/><stop offset=".5" stop-color="#7A5B22" stop-opacity=".38"/><stop offset="1" stop-color="#8A6D35" stop-opacity="0"/></linearGradient>
+<filter id="nBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="nCardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#001010" flood-opacity=".55"/></filter>
+<filter id="nDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="nDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#5EEAD4" opacity=".5"/></pattern>
+
+</defs>
+<g clip-path="url(#clip)">
+
+<rect width="1200" height="316" fill="url(#nBg)"/>
+<rect width="1200" height="316" fill="url(#nDots)" opacity=".38"/>
+<circle cx="60" cy="316" r="220" fill="url(#nGlow)" opacity=".35"/>
+
+<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#103335" fill-opacity=".6">01</text>
+
+<circle cx="975" cy="150" r="235" fill="url(#nGlow)"/>
+<circle cx="930" cy="90" r="190" fill="url(#nWarm)"/>
+<g transform="rotate(-10 960 166)">
+  <ellipse class="dash" cx="960" cy="166" rx="152" ry="56" fill="none" stroke="#2DD4BF" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="5 10"/>
+  <g><animateMotion dur="12s" begin="-3s" repeatCount="indefinite" path="M 808 166 A 152 56 0 1 1 1112 166 A 152 56 0 1 1 808 166"/><circle r="4.2" fill="#5EEAD4" filter="url(#nDot)"/></g>
+  <g><animateMotion dur="12s" begin="-9s" repeatCount="indefinite" path="M 808 166 A 152 56 0 1 1 1112 166 A 152 56 0 1 1 808 166"/><circle r="3" fill="#FFD60A" filter="url(#nDot)"/></g>
+</g>
+
+<path d="M 868 121 C 878 142 890 154 904 166" fill="none" stroke="#5EEAD4" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M 962 85 C 961 110 960 142 960 183" fill="none" stroke="#FFD60A" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M 1092 123 C 1078 142 1060 154 1034 168" fill="none" stroke="#5EEAD4" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+
+<ellipse cx="960" cy="280" rx="158" ry="17" fill="#000000" opacity=".55" filter="url(#nBlur)"/>
+<ellipse cx="960" cy="210" rx="150" ry="42" fill="#2DD4BF" opacity=".12" filter="url(#nBlur)"/>
+<polygon points="774,222 960,252 960,264 774,234" fill="#0E5A57"/>
+<polygon points="960,252 1146,222 1146,234 960,264" fill="#0A4745"/>
+<polygon points="788,214 960,242 960,251 788,223" fill="#BFA772"/>
+<polygon points="960,242 1132,214 1132,223 960,251" fill="#D8C18B"/>
+<polygon points="960,186 788,160 788,214 960,242" fill="url(#nPageL)" stroke="#D9C28C" stroke-width="1"/>
+<polygon points="960,186 1132,160 1132,214 960,242" fill="url(#nPageR)" stroke="#D9C28C" stroke-width="1"/>
+<polygon points="944,188 976,192 976,250 944,246" fill="url(#nSpine)"/>
+<line x1="810.4" y1="175.3" x2="937.6" y2="194.9" stroke="#0F766E" stroke-opacity=".72" stroke-width="3.2" stroke-linecap="round"/><line x1="982.4" y1="194.9" x2="1109.6" y2="175.3" stroke="#0F766E" stroke-opacity=".72" stroke-width="3.2" stroke-linecap="round"/><line x1="810.4" y1="185.1" x2="903.6" y2="199.4" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="1016.4" y1="199.4" x2="1109.6" y2="185.1" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="810.4" y1="193.2" x2="937.6" y2="213.3" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="982.4" y1="213.3" x2="1109.6" y2="193.2" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="810.4" y1="201.4" x2="903.6" y2="216.1" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="1016.4" y1="216.1" x2="1109.6" y2="201.4" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="810.4" y1="207.9" x2="937.6" y2="228.3" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/><line x1="982.4" y1="228.3" x2="1109.6" y2="207.9" stroke="#8A7448" stroke-opacity=".42" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="960" y1="186" x2="960" y2="242" stroke="#B79A58" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 966 191 L 982 193 L 982 252 L 974 246 L 966 252 Z" fill="#F59E0B" opacity=".95"/>
+
+
+<g filter="url(#nCardShadow)">
+  <g transform="rotate(-8 863 91)"><g class="bob-a">
+    <rect x="808" y="62" width="110" height="58" rx="12" fill="#0C2B2C" stroke="#2DD4BF" stroke-opacity=".65" stroke-width="1.2"/>
+    <circle cx="824" cy="79" r="3.2" fill="#5EEAD4"/>
+    <line x1="834" y1="79" x2="900" y2="79" stroke="#99F6E4" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="824" y1="91" x2="888" y2="91" stroke="#99F6E4" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+    <text x="824" y="109" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#FFD60A">p. 42</text>
+  </g></g>
+  <g transform="rotate(3 972 58)"><g class="bob-b">
+    <rect x="890" y="32" width="164" height="52" rx="13" fill="#FFF7D6" stroke="#F0DCA8" stroke-width="1.2"/>
+    <circle cx="908" cy="49" r="3.6" fill="#0F766E"/>
+    <text x="920" y="54" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1C1917">lebo104.pdf</text>
+    <text x="908" y="72" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#8A6217">chapter 4 · page 8</text>
+  </g></g>
+  <g transform="rotate(8 1096 93)"><g class="bob-c">
+    <rect x="1040" y="64" width="112" height="58" rx="12" fill="#0C2B2C" stroke="#2DD4BF" stroke-opacity=".65" stroke-width="1.2"/>
+    <circle cx="1056" cy="81" r="3.2" fill="#FFD60A"/>
+    <line x1="1066" y1="81" x2="1134" y2="81" stroke="#99F6E4" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="1056" y1="93" x2="1120" y2="93" stroke="#99F6E4" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+    <text x="1056" y="111" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#FFD60A">p. 117</text>
+  </g></g>
+</g>
+
+
+<g class="tw1"><path d="M780 44 l0 -12 M774 38 l12 0" stroke="#FFD60A" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="tw2"><path d="M1126 36 l0 -12 M1120 30 l12 0" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="tw3"><circle cx="802" cy="148" r="2.8" fill="#FFD60A"/></g>
+<g class="tw1"><circle cx="1154" cy="162" r="2.8" fill="#5EEAD4"/></g>
+<g class="tw2"><circle cx="1136" cy="264" r="3" fill="#FFD60A"/></g>
+<g class="tw3"><circle cx="800" cy="262" r="2.4" fill="#5EEAD4"/></g>
+
+
+<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#5EEAD4"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#5EEAD4">GENERATIVE AI · RAG</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="-1.4" fill="#FFFDF6">NCERT Bio Tutor</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#D6E9E5">A RAG study assistant that answers from 14 NCERT</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#D6E9E5">Biology books — with chapter and page citations.</text><rect x="64" y="222" width="129" height="36" rx="11" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="1.2"/><text x="128.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#042F2E">● Live demo</text><rect x="203" y="222" width="120" height="36" rx="11" fill="#0C2B2C" stroke="#2B5F5C" stroke-width="1.2"/><text x="263.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C4F1EA">706 chunks</text><rect x="333" y="222" width="120" height="36" rx="11" fill="#0C2B2C" stroke="#2B5F5C" stroke-width="1.2"/><text x="393.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C4F1EA">hit@6 1.00</text><rect x="463" y="222" width="111" height="36" rx="11" fill="#0C2B2C" stroke="#2B5F5C" stroke-width="1.2"/><text x="518.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C4F1EA">MRR 0.974</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#8FCFC6">FastAPI · ChromaDB · Gemini embeddings · Groq + Gemini</text>
+</g>
+<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#1D4B4A" stroke-width="1.5"/>
+</svg>
