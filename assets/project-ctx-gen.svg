@@ -2,118 +2,136 @@
 <title id="ct">ctx-gen — AI DEVELOPER TOOL</title>
 <desc id="cd">Scans any codebase and writes a token-optimized project-context.md for Cursor, Copilot and Claude. Published on npm · TypeScript · Node 18+. TypeScript · Node.js · CLI · npx @soumo444/ctx-gen</desc>
 <style>
-.bob-a { animation: bob 4.4s ease-in-out infinite; }
-.bob-b { animation: bob 5.2s ease-in-out -1.6s infinite; }
-.bob-c { animation: bob 3.9s ease-in-out -2.4s infinite; }
+.bob-a { animation: bob 4.6s ease-in-out infinite; }
+.bob-b { animation: bob 5.4s ease-in-out -1.8s infinite; }
+.bob-c { animation: bob 4.2s ease-in-out -2.7s infinite; }
+.tw1 { animation: tw 3.4s ease-in-out infinite; }
+.tw2 { animation: tw 4.3s ease-in-out -1.5s infinite; }
+.tw3 { animation: tw 3.9s ease-in-out -2.4s infinite; }
+.live { animation: live 2.2s ease-in-out infinite; }
+.flake-a { animation: fallA 6.4s linear -1.4s infinite; }
+.flake-b { animation: fallB 7.6s linear -4.2s infinite; }
+.flake-c { animation: fallC 8.3s linear -2.7s infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes tw { 0%,100% { opacity: .18; } 50% { opacity: 1; } }
+@keyframes live { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes fallA { 0% { transform: translate(0,-16px); opacity: 0; } 18% { opacity: .8; } 82% { opacity: .7; } 100% { transform: translate(-10px,26px); opacity: 0; } }
+@keyframes fallB { 0% { transform: translate(0,-14px); opacity: 0; } 20% { opacity: .75; } 80% { opacity: .65; } 100% { transform: translate(8px,24px); opacity: 0; } }
+@keyframes fallC { 0% { transform: translate(0,-18px); opacity: 0; } 16% { opacity: .8; } 84% { opacity: .65; } 100% { transform: translate(-6px,28px); opacity: 0; } }
+
 .scan { animation: scan 3.4s ease-in-out infinite alternate; }
 .flow { animation: flow 1.8s linear infinite; }
-.tw1 { animation: tw 3.5s ease-in-out infinite; }
-.tw2 { animation: tw 4.2s ease-in-out -1.4s infinite; }
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.spin { animation: spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes scan { from { transform: translateY(-26px); } to { transform: translateY(26px); } }
 @keyframes flow { to { stroke-dashoffset: -110; } }
-@keyframes tw { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .bob-a,.bob-b,.bob-c,.scan,.flow,.tw1,.tw2 { animation: none !important; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .scan,.flow,.spin { animation: none !important; } }
+
+@media (prefers-reduced-motion: reduce) { .bob-a,.bob-b,.bob-c,.tw1,.tw2,.tw3,.live,.flake-a,.flake-b,.flake-c { animation: none !important; } }
 </style>
 <defs>
 <clipPath id="clip"><rect width="1200" height="316" rx="26"/></clipPath>
 
-<linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9E8"/><stop offset=".55" stop-color="#FFF3D2"/><stop offset="1" stop-color="#FFE6AE"/></linearGradient>
-<radialGradient id="cHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-<radialGradient id="cCoreGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F59E0B" stop-opacity=".38"/><stop offset=".6" stop-color="#F59E0B" stop-opacity=".1"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
-<linearGradient id="cCubeL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
-<linearGradient id="cCubeR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient>
-<linearGradient id="cBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".72"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
-<linearGradient id="cTileG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#D97706"/></linearGradient>
-<linearGradient id="cTileT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7F3D0"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
-<linearGradient id="cTileO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#EA580C"/></linearGradient>
+<linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6FCFF"/><stop offset=".55" stop-color="#E4F4FF"/><stop offset="1" stop-color="#C8E6FB"/></linearGradient>
+<radialGradient id="cHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="cGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5EC8FF" stop-opacity=".34"/><stop offset=".6" stop-color="#5EC8FF" stop-opacity=".1"/><stop offset="1" stop-color="#5EC8FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="cMint" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4EF0C0" stop-opacity=".22"/><stop offset="1" stop-color="#4EF0C0" stop-opacity="0"/></radialGradient>
+<linearGradient id="cCubeL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7E9FF"/><stop offset="1" stop-color="#4C9FDB"/></linearGradient>
+<linearGradient id="cCubeR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DBBF0"/><stop offset="1" stop-color="#1E62A6"/></linearGradient>
+<linearGradient id="cBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".86"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="cTileC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE3FF"/><stop offset="1" stop-color="#2F7FC4"/></linearGradient>
+<linearGradient id="cTileM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CF6D2"/><stop offset="1" stop-color="#0E9C8C"/></linearGradient>
+<linearGradient id="cTileV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3C0FF"/><stop offset="1" stop-color="#6A63DC"/></linearGradient>
+<linearGradient id="cDocTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163F70"/><stop offset="1" stop-color="#071B38"/></linearGradient>
+<linearGradient id="cDocL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A4A80"/><stop offset="1" stop-color="#0A2548"/></linearGradient>
+<linearGradient id="cDocR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F335E"/><stop offset="1" stop-color="#06162E"/></linearGradient>
+<linearGradient id="cAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4EF0C0" stop-opacity="0"/><stop offset=".5" stop-color="#8FE3FF" stop-opacity=".3"/><stop offset="1" stop-color="#8B9CFF" stop-opacity="0"/></linearGradient>
 <filter id="cBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
-<filter id="cCardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#8A5A12" flood-opacity=".26"/></filter>
+<filter id="cAuroraBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="cCardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1B4E78" flood-opacity=".3"/></filter>
 <filter id="cDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<pattern id="cDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#C58B2A" opacity=".45"/></pattern>
+<pattern id="cDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#5C9FCF" opacity=".42"/></pattern>
 
 </defs>
 <g clip-path="url(#clip)">
 
 <rect width="1200" height="316" fill="url(#cBg)"/>
-<rect width="1200" height="316" fill="url(#cDots)" opacity=".42"/>
-<circle cx="1150" cy="300" r="230" fill="url(#cCoreGlow)" opacity=".6"/>
+<rect width="1200" height="316" fill="url(#cDots)" opacity=".38"/>
+<circle cx="1150" cy="300" r="230" fill="url(#cGlow)" opacity=".6"/>
 
-<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#F3E2BE" fill-opacity=".6">03</text>
+<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#B7DCF4" fill-opacity=".6">03</text>
 
-<circle cx="958" cy="152" r="225" fill="url(#cHalo)"/>
-<circle cx="1000" cy="120" r="112" fill="none" stroke="#B45309" stroke-opacity=".13" stroke-width="1.5" stroke-dasharray="3 9"/>
+<circle cx="958" cy="152" r="230" fill="url(#cHalo)"/>
+<circle cx="1080" cy="286" r="200" fill="url(#cMint)" opacity=".8"/>
+<g filter="url(#cAuroraBlur)" class="tw2"><path d="M 724 78 C 850 34 1000 16 1180 70 L 1180 98 C 1014 48 860 68 746 108 Z" fill="url(#cAurora)"/></g>
+<circle cx="1000" cy="120" r="112" fill="none" stroke="#2F7FC4" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="3 9"/>
 
-<ellipse cx="820" cy="252" rx="58" ry="10" fill="#B45309" opacity=".2" filter="url(#cBlur)"/>
-<g class="bob-b"><polygon points="800.0,174.5 825.0,162.0 825.0,175.0 800.0,187.5" fill="#0F766E" stroke="#3E9B84" stroke-width="0.8" /><polygon points="775.0,162.0 800.0,174.5 800.0,187.5 775.0,175.0" fill="url(#cTileT)" stroke="#3E9B84" stroke-width="0.8" /><polygon points="800.0,149.5 825.0,162.0 800.0,174.5 775.0,162.0" fill="#FFFDF6" stroke="#3E9B84" stroke-width="0.8" /></g>
-<g class="bob-c"><polygon points="846.0,180.5 867.0,170.0 867.0,183.0 846.0,193.5" fill="#C2410C" stroke="#C97A37" stroke-width="0.8" /><polygon points="825.0,170.0 846.0,180.5 846.0,193.5 825.0,183.0" fill="url(#cTileO)" stroke="#C97A37" stroke-width="0.8" /><polygon points="846.0,159.5 867.0,170.0 846.0,180.5 825.0,170.0" fill="#FFF7D6" stroke="#C97A37" stroke-width="0.8" /></g>
-<g class="bob-a"><polygon points="818.0,225.5 849.0,210.0 849.0,227.0 818.0,242.5" fill="url(#cCubeL)" stroke="#C58B2A" stroke-width="0.8" /><polygon points="787.0,210.0 818.0,225.5 818.0,242.5 787.0,227.0" fill="url(#cTileG)" stroke="#C58B2A" stroke-width="0.8" /><polygon points="818.0,194.5 849.0,210.0 818.0,225.5 787.0,210.0" fill="#FFFDF6" stroke="#C58B2A" stroke-width="0.8" />
-  <g opacity=".75" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round">
+<ellipse cx="824" cy="272" rx="62" ry="11" fill="#2B6D9C" opacity=".24" filter="url(#cBlur)"/>
+<g class="bob-b"><polygon points="800.0,174.5 825.0,162.0 825.0,175.0 800.0,187.5" fill="#0B8D80" stroke="#0A5F61" stroke-width="0.8" /><polygon points="775.0,162.0 800.0,174.5 800.0,187.5 775.0,175.0" fill="url(#cTileM)" stroke="#0A5F61" stroke-width="0.8" /><polygon points="800.0,149.5 825.0,162.0 800.0,174.5 775.0,162.0" fill="#F4FFFC" stroke="#0A5F61" stroke-width="0.8" /></g>
+<g class="bob-c"><polygon points="846.0,180.5 867.0,170.0 867.0,183.0 846.0,193.5" fill="#544FC8" stroke="#3E3A9E" stroke-width="0.8" /><polygon points="825.0,170.0 846.0,180.5 846.0,193.5 825.0,183.0" fill="url(#cTileV)" stroke="#3E3A9E" stroke-width="0.8" /><polygon points="846.0,159.5 867.0,170.0 846.0,180.5 825.0,170.0" fill="#F6F5FF" stroke="#3E3A9E" stroke-width="0.8" /></g>
+<g class="bob-a"><polygon points="818.0,225.5 849.0,210.0 849.0,227.0 818.0,242.5" fill="url(#cCubeR)" stroke="#1B568E" stroke-width="0.8" /><polygon points="787.0,210.0 818.0,225.5 818.0,242.5 787.0,227.0" fill="url(#cCubeL)" stroke="#1B568E" stroke-width="0.8" /><polygon points="818.0,194.5 849.0,210.0 818.0,225.5 787.0,210.0" fill="#FFFFFF" stroke="#1B568E" stroke-width="0.8" />
+  <g opacity=".8" stroke="#062544" stroke-width="2.4" stroke-linecap="round">
     <line x1="795" y1="222.5" x2="812" y2="231"/>
     <line x1="795" y1="230.5" x2="806" y2="236"/>
   </g>
-  <circle cx="813" cy="235.5" r="2" fill="#7C2D12" opacity=".75"/>
+  <circle cx="813" cy="235.5" r="2" fill="#062544" opacity=".8"/>
 </g>
 
 
-<ellipse cx="956" cy="232" rx="72" ry="14" fill="#B45309" opacity=".24" filter="url(#cBlur)"/>
-<circle cx="956" cy="154" r="108" fill="url(#cCoreGlow)"/>
+<ellipse cx="956" cy="234" rx="74" ry="14" fill="#2B6D9C" opacity=".26" filter="url(#cBlur)"/>
+<circle cx="956" cy="154" r="110" fill="url(#cGlow)"/>
 <g transform="rotate(-18 956 158)">
   <g><animateTransform attributeName="transform" type="rotate" from="0 956 158" to="360 956 158" dur="15s" repeatCount="indefinite"/>
-    <ellipse cx="956" cy="158" rx="86" ry="31" fill="none" stroke="#B45309" stroke-opacity=".55" stroke-width="1.7" stroke-dasharray="30 18"/>
+    <ellipse cx="956" cy="158" rx="86" ry="31" fill="none" stroke="#2F7FC4" stroke-opacity=".6" stroke-width="1.7" stroke-dasharray="30 18"/>
   </g>
 </g>
-<ellipse cx="956" cy="158" rx="116" ry="43" fill="none" stroke="#B45309" stroke-opacity=".22" stroke-width="1.3" stroke-dasharray="3 9"/>
-<polygon points="956.0,161.0 998.0,140.0 998.0,188.0 956.0,209.0" fill="url(#cCubeR)" stroke="#9A5B10" stroke-width="1.0" /><polygon points="914.0,140.0 956.0,161.0 956.0,209.0 914.0,188.0" fill="url(#cCubeL)" stroke="#9A5B10" stroke-width="1.0" /><polygon points="956.0,119.0 998.0,140.0 956.0,161.0 914.0,140.0" fill="#FFFDF6" stroke="#9A5B10" stroke-width="1.0" />
+<ellipse cx="956" cy="158" rx="116" ry="43" fill="none" stroke="#2F7FC4" stroke-opacity=".26" stroke-width="1.3" stroke-dasharray="3 9"/>
+<polygon points="956.0,161.0 998.0,140.0 998.0,188.0 956.0,209.0" fill="url(#cCubeR)" stroke="#164B82" stroke-width="1.0" /><polygon points="914.0,140.0 956.0,161.0 956.0,209.0 914.0,188.0" fill="url(#cCubeL)" stroke="#164B82" stroke-width="1.0" /><polygon points="956.0,119.0 998.0,140.0 956.0,161.0 914.0,140.0" fill="#F6FDFF" stroke="#164B82" stroke-width="1.0" />
+<polygon points="956,123 979,140 956,157 933,140" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/>
 <g transform="matrix(1 0.5 -1 0.5 956 140)">
-  <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#8A4B08">ctx</text>
+  <text x="0" y="5.5" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#062544">ctx</text>
 </g>
-<g opacity=".45">
-  <line x1="921" y1="158.5" x2="943" y2="169.5" stroke="#7C2D12" stroke-width="1.4"/>
-  <line x1="921" y1="173.5" x2="938" y2="182" stroke="#7C2D12" stroke-width="1.4"/>
-  <line x1="967" y1="170" x2="991" y2="158" stroke="#7C2D12" stroke-width="1.4"/>
-  <line x1="967" y1="185" x2="985" y2="176" stroke="#7C2D12" stroke-width="1.4"/>
+<g opacity=".5">
+  <line x1="921" y1="158.5" x2="943" y2="169.5" stroke="#08305A" stroke-width="1.4"/>
+  <line x1="921" y1="173.5" x2="938" y2="182" stroke="#08305A" stroke-width="1.4"/>
+  <line x1="967" y1="170" x2="991" y2="158" stroke="#08305A" stroke-width="1.4"/>
+  <line x1="967" y1="185" x2="985" y2="176" stroke="#08305A" stroke-width="1.4"/>
 </g>
 <g class="scan">
   <rect x="938" y="92" width="36" height="118" rx="18" fill="url(#cBeam)"/>
-  <rect x="930" y="150" width="52" height="3" rx="1.5" fill="#FFFDF6" opacity=".95"/>
+  <rect x="930" y="150" width="52" height="3" rx="1.5" fill="#FFFFFF" opacity=".98"/>
 </g>
 
 
-<path class="flow" d="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170" fill="none" stroke="#B45309" stroke-opacity=".62" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
-<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170"/><circle r="4.2" fill="#F59E0B" filter="url(#cDot)"/></g>
-<g><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170"/><circle r="3.4" fill="#0F766E" filter="url(#cDot)"/></g>
+<path class="flow" d="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170" fill="none" stroke="#2F7FC4" stroke-opacity=".7" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
+<g><animateMotion dur="2.8s" repeatCount="indefinite" path="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170"/><circle r="4.2" fill="#2F7FC4" filter="url(#cDot)"/></g>
+<g><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M 848 224 C 876 246 914 226 956 206 C 982 193 1000 183 1016 170"/><circle r="3.4" fill="#4EF0C0" filter="url(#cDot)"/></g>
 
 
-<ellipse cx="1062" cy="226" rx="70" ry="12" fill="#B45309" opacity=".24" filter="url(#cBlur)"/>
+<ellipse cx="1062" cy="228" rx="72" ry="13" fill="#2B6D9C" opacity=".28" filter="url(#cBlur)"/>
 <g class="bob-b">
-  <polygon points="1062.0,155.0 1116.0,128.0 1116.0,138.0 1062.0,165.0" fill="#F59E0B" stroke="#3B2A17" stroke-width="0.9" /><polygon points="1008.0,128.0 1062.0,155.0 1062.0,165.0 1008.0,138.0" fill="#B45309" stroke="#3B2A17" stroke-width="0.9" /><polygon points="1062.0,101.0 1116.0,128.0 1062.0,155.0 1008.0,128.0" fill="#1C1917" stroke="#3B2A17" stroke-width="0.9" />
+  <polygon points="1062.0,155.0 1116.0,128.0 1116.0,138.0 1062.0,165.0" fill="url(#cDocR)" stroke="#081A35" stroke-width="0.9" /><polygon points="1008.0,128.0 1062.0,155.0 1062.0,165.0 1008.0,138.0" fill="url(#cDocL)" stroke="#081A35" stroke-width="0.9" /><polygon points="1062.0,101.0 1116.0,128.0 1062.0,155.0 1008.0,128.0" fill="url(#cDocTop)" stroke="#081A35" stroke-width="0.9" />
   <g transform="matrix(1 0.5 -1 0.5 1062 128)">
-    <rect x="-19" y="-17" width="24" height="4" rx="1.5" fill="#FFD60A"/>
-    <rect x="-19" y="-8" width="38" height="2.6" rx="1.3" fill="#FDE68A" opacity=".8"/>
-    <rect x="-19" y="-2" width="34" height="2.6" rx="1.3" fill="#FDE68A" opacity=".55"/>
-    <rect x="-19" y="4" width="30" height="2.6" rx="1.3" fill="#FDE68A" opacity=".4"/>
-    <circle cx="-16" cy="13" r="2.8" fill="#5EEAD4"/>
-    <rect x="-10" y="11.7" width="18" height="2.6" rx="1.3" fill="#99F6E4" opacity=".75"/>
-    <circle cx="-16" cy="20" r="2.8" fill="#5EEAD4"/>
-    <rect x="-10" y="18.7" width="12" height="2.6" rx="1.3" fill="#99F6E4" opacity=".75"/>
+    <rect x="-19" y="-17" width="24" height="4" rx="1.5" fill="#8FE3FF"/>
+    <rect x="-19" y="-8" width="38" height="2.6" rx="1.3" fill="#DFF3FF" opacity=".82"/>
+    <rect x="-19" y="-2" width="34" height="2.6" rx="1.3" fill="#DFF3FF" opacity=".56"/>
+    <rect x="-19" y="4" width="30" height="2.6" rx="1.3" fill="#DFF3FF" opacity=".4"/>
+    <circle cx="-16" cy="13" r="2.8" fill="#4EF0C0"/>
+    <rect x="-10" y="11.7" width="18" height="2.6" rx="1.3" fill="#9FF6DF" opacity=".82"/>
+    <circle cx="-16" cy="20" r="2.8" fill="#4EF0C0"/>
+    <rect x="-10" y="18.7" width="12" height="2.6" rx="1.3" fill="#9FF6DF" opacity=".82"/>
   </g>
   <g filter="url(#cCardShadow)">
-    <rect x="982" y="42" width="160" height="30" rx="9" fill="#1C1917"/>
-    <circle cx="997" cy="57" r="3.2" fill="#34D399"/>
-    <text x="1008" y="61.5" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#FFD60A">project-context.md</text>
+    <rect x="982" y="42" width="160" height="30" rx="9" fill="#07152E"/>
+    <circle cx="997" cy="57" r="3.2" fill="#4EF0C0"/>
+    <text x="1008" y="61.5" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#8FE3FF">project-context.md</text>
   </g>
 </g>
 
+<g class="tw1"><g transform="translate(780 82)" opacity="0.8"><g stroke="#2F7FC4" stroke-width="1.5" stroke-linecap="round" fill="none"><line x1="-8.00" y1="0" x2="8.00" y2="0" transform="rotate(0)"/><line x1="-8.00" y1="0" x2="8.00" y2="0" transform="rotate(60)"/><line x1="-8.00" y1="0" x2="8.00" y2="0" transform="rotate(120)"/><line x1="4.96" y1="0.00" x2="7.04" y2="-1.63"/><line x1="4.96" y1="0.00" x2="7.04" y2="1.63"/><line x1="2.48" y1="4.30" x2="4.93" y2="5.28"/><line x1="2.48" y1="4.30" x2="2.11" y2="6.91"/><line x1="-2.48" y1="4.30" x2="-2.11" y2="6.91"/><line x1="-2.48" y1="4.30" x2="-4.93" y2="5.28"/><line x1="-4.96" y1="0.00" x2="-7.04" y2="1.63"/><line x1="-4.96" y1="0.00" x2="-7.04" y2="-1.63"/><line x1="-2.48" y1="-4.30" x2="-4.93" y2="-5.28"/><line x1="-2.48" y1="-4.30" x2="-2.11" y2="-6.91"/><line x1="2.48" y1="-4.30" x2="2.11" y2="-6.91"/><line x1="2.48" y1="-4.30" x2="4.93" y2="-5.28"/></g></g></g><g class="tw2"><g transform="translate(1138 38)" opacity="0.78"><g stroke="#1D6FB0" stroke-width="1.4" stroke-linecap="round" fill="none"><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(0)"/><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(60)"/><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(120)"/><line x1="4.34" y1="0.00" x2="6.16" y2="-1.42"/><line x1="4.34" y1="0.00" x2="6.16" y2="1.42"/><line x1="2.17" y1="3.76" x2="4.31" y2="4.62"/><line x1="2.17" y1="3.76" x2="1.85" y2="6.05"/><line x1="-2.17" y1="3.76" x2="-1.85" y2="6.05"/><line x1="-2.17" y1="3.76" x2="-4.31" y2="4.62"/><line x1="-4.34" y1="0.00" x2="-6.16" y2="1.42"/><line x1="-4.34" y1="0.00" x2="-6.16" y2="-1.42"/><line x1="-2.17" y1="-3.76" x2="-4.31" y2="-4.62"/><line x1="-2.17" y1="-3.76" x2="-1.85" y2="-6.05"/><line x1="2.17" y1="-3.76" x2="1.85" y2="-6.05"/><line x1="2.17" y1="-3.76" x2="4.31" y2="-4.62"/></g></g></g><g class="tw3"><g transform="translate(1152 198)" opacity="0.72"><g stroke="#2F7FC4" stroke-width="1.3" stroke-linecap="round" fill="none"><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(0)"/><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(60)"/><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(120)"/><line x1="3.72" y1="0.00" x2="5.28" y2="-1.22"/><line x1="3.72" y1="0.00" x2="5.28" y2="1.22"/><line x1="1.86" y1="3.22" x2="3.70" y2="3.96"/><line x1="1.86" y1="3.22" x2="1.58" y2="5.18"/><line x1="-1.86" y1="3.22" x2="-1.58" y2="5.18"/><line x1="-1.86" y1="3.22" x2="-3.70" y2="3.96"/><line x1="-3.72" y1="0.00" x2="-5.28" y2="1.22"/><line x1="-3.72" y1="0.00" x2="-5.28" y2="-1.22"/><line x1="-1.86" y1="-3.22" x2="-3.70" y2="-3.96"/><line x1="-1.86" y1="-3.22" x2="-1.58" y2="-5.18"/><line x1="1.86" y1="-3.22" x2="1.58" y2="-5.18"/><line x1="1.86" y1="-3.22" x2="3.70" y2="-3.96"/></g></g></g><g class="tw2"><g transform="translate(878 270)" opacity="0.68"><g stroke="#2F7FC4" stroke-width="1.1" stroke-linecap="round" fill="none"><line x1="-5.00" y1="0" x2="5.00" y2="0" transform="rotate(0)"/><line x1="-5.00" y1="0" x2="5.00" y2="0" transform="rotate(60)"/><line x1="-5.00" y1="0" x2="5.00" y2="0" transform="rotate(120)"/><line x1="3.10" y1="0.00" x2="4.40" y2="-1.02"/><line x1="3.10" y1="0.00" x2="4.40" y2="1.02"/><line x1="1.55" y1="2.68" x2="3.08" y2="3.30"/><line x1="1.55" y1="2.68" x2="1.32" y2="4.32"/><line x1="-1.55" y1="2.68" x2="-1.32" y2="4.32"/><line x1="-1.55" y1="2.68" x2="-3.08" y2="3.30"/><line x1="-3.10" y1="0.00" x2="-4.40" y2="1.02"/><line x1="-3.10" y1="0.00" x2="-4.40" y2="-1.02"/><line x1="-1.55" y1="-2.68" x2="-3.08" y2="-3.30"/><line x1="-1.55" y1="-2.68" x2="-1.32" y2="-4.32"/><line x1="1.55" y1="-2.68" x2="1.32" y2="-4.32"/><line x1="1.55" y1="-2.68" x2="3.08" y2="-3.30"/></g></g></g><circle class="tw2" cx="1014" cy="252" r="2.8" fill="#2F7FC4" opacity=".8"/><circle class="tw1" cx="886" cy="40" r="2.4" fill="#1D6FB0" opacity=".75"/><circle class="tw3" cx="1120" cy="286" r="2.6" fill="#4EF0C0" opacity=".9"/><circle class="tw1" cx="906" cy="142" r="2" fill="#2F7FC4" opacity=".7"/>
+<g transform="translate(770 138)"><g class="flake-a"><circle r="1.53" fill="#2F7FC4" opacity=".62"/></g></g><g transform="translate(832 156)"><g class="flake-b"><circle r="1.95" fill="#1D6FB0" opacity=".62"/></g></g><g transform="translate(1118 94)"><g class="flake-c"><circle r="1.91" fill="#5EC8FF" opacity=".62"/></g></g><g transform="translate(1164 128)"><g class="flake-a"><circle r="1.78" fill="#2F7FC4" opacity=".62"/></g></g><g transform="translate(1064 280)"><g class="flake-b"><circle r="1.57" fill="#1D6FB0" opacity=".62"/></g></g><g transform="translate(878 176)"><g class="flake-c"><circle r="2.03" fill="#5EC8FF" opacity=".62"/></g></g><g transform="translate(988 286)"><g class="flake-a"><circle r="2.05" fill="#2F7FC4" opacity=".62"/></g></g><g transform="translate(920 28)"><g class="flake-b"><circle r="1.81" fill="#1D6FB0" opacity=".62"/></g></g><g transform="translate(1152 244)"><g class="flake-c"><circle r="1.80" fill="#5EC8FF" opacity=".62"/></g></g><g transform="translate(796 222)"><g class="flake-a"><circle r="1.59" fill="#2F7FC4" opacity=".62"/></g></g>
 
-<g class="tw1"><path d="M1138 40 l0 -12 M1132 34 l12 0" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/></g>
-<g class="tw2"><path d="M780 112 l0 -11 M774.5 106.5 l11 0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/></g>
-<g class="tw2"><circle cx="1152" cy="198" r="3" fill="#F59E0B"/></g>
-<g class="tw1"><circle cx="878" cy="270" r="3" fill="#0F766E"/></g>
-<g class="tw2"><circle cx="1014" cy="250" r="2.6" fill="#F59E0B"/></g>
-
-
-<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#B45309"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#B45309">AI DEVELOPER TOOL</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4" fill="#1C1917">ctx-gen</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#57534E">Scans any codebase and writes a token-optimized</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#57534E">project-context.md for Cursor, Copilot and Claude.</text><rect x="64" y="222" width="175" height="36" rx="11" fill="#1C1917" stroke="#1C1917" stroke-width="1.2"/><text x="151.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#FFD60A">Published on npm</text><rect x="249" y="222" width="120" height="36" rx="11" fill="#FFFDF6" stroke="#E3C78F" stroke-width="1.2"/><text x="309.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#57534E">TypeScript</text><rect x="379" y="222" width="102" height="36" rx="11" fill="#FFFDF6" stroke="#E3C78F" stroke-width="1.2"/><text x="430.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#57534E">Node 18+</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#7C5A1E">TypeScript · Node.js · CLI · npx @soumo444/ctx-gen</text>
+<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#1D6FB0"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#1D6FB0">AI DEVELOPER TOOL</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4" fill="#071B36">ctx-gen</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#2F5578">Scans any codebase and writes a token-optimized</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#2F5578">project-context.md for Cursor, Copilot and Claude.</text><rect x="64" y="222" width="175" height="36" rx="11" fill="#07152E" stroke="#07152E" stroke-width="1.2"/><text x="151.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#8FE3FF">Published on npm</text><rect x="249" y="222" width="120" height="36" rx="11" fill="#FFFFFF" stroke="#A9D2EE" stroke-width="1.2"/><text x="309.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#24496C">TypeScript</text><rect x="379" y="222" width="102" height="36" rx="11" fill="#FFFFFF" stroke="#A9D2EE" stroke-width="1.2"/><text x="430.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#24496C">Node 18+</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#446F95">TypeScript · Node.js · CLI · npx @soumo444/ctx-gen</text>
 </g>
-<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#E9D0A0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#9BCDEB" stroke-width="1.5"/>
 </svg>

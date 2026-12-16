@@ -1,11 +1,11 @@
 {
   "type": "normal",
   "fileName": "profile-blueprint.svg",
-  "backgroundColor": "#FFFDF6",
-  "foregroundColor": "#1C1917",
-  "strongColor": "#B45309",
-  "weakColor": "#F59E0B",
-  "radarColor": "#FFD60A",
+  "backgroundColor": "#07152E",
+  "foregroundColor": "#DFF3FF",
+  "strongColor": "#4EF0C0",
+  "weakColor": "#8FE3FF",
+  "radarColor": "#8FE3FF",
   "growingAnimation": true,
-  "contribColors": ["#FFF7D6", "#FDE68A", "#FCD34D", "#F59E0B", "#B45309"]
+  "contribColors": ["#0E2A4F", "#15457A", "#1F6FB5", "#3BA7E8", "#4EF0C0"]
 }

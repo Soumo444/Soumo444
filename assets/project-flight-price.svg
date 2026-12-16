@@ -2,29 +2,47 @@
 <title id="ct">Flight Price Prediction — APPLIED MACHINE LEARNING</title>
 <desc id="cd">An XGBoost fare estimator trained on 300K flight records — shipped as a live Streamlit dashboard. ● Live demo · R² 0.9509 · MAE ₹2,553.91 · 300K records. Python · XGBoost · scikit-learn · Streamlit · 69 features</desc>
 <style>
-.bob-a { animation: bob 4.8s ease-in-out infinite; }
+.bob-a { animation: bob 4.6s ease-in-out infinite; }
+.bob-b { animation: bob 5.4s ease-in-out -1.8s infinite; }
+.bob-c { animation: bob 4.2s ease-in-out -2.7s infinite; }
 .tw1 { animation: tw 3.4s ease-in-out infinite; }
 .tw2 { animation: tw 4.3s ease-in-out -1.5s infinite; }
 .tw3 { animation: tw 3.9s ease-in-out -2.4s infinite; }
-.pinPulse { animation: pinPulse 3.2s ease-in-out infinite; }
+.live { animation: live 2.2s ease-in-out infinite; }
+.flake-a { animation: fallA 6.4s linear -1.4s infinite; }
+.flake-b { animation: fallB 7.6s linear -4.2s infinite; }
+.flake-c { animation: fallC 8.3s linear -2.7s infinite; }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@keyframes tw { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
-@keyframes pinPulse { 0%,100% { opacity: .35; } 50% { opacity: .85; } }
-@media (prefers-reduced-motion: reduce) { .bob-a,.tw1,.tw2,.tw3,.pinPulse { animation: none !important; } }
+@keyframes tw { 0%,100% { opacity: .18; } 50% { opacity: 1; } }
+@keyframes live { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes fallA { 0% { transform: translate(0,-16px); opacity: 0; } 18% { opacity: .8; } 82% { opacity: .7; } 100% { transform: translate(-10px,26px); opacity: 0; } }
+@keyframes fallB { 0% { transform: translate(0,-14px); opacity: 0; } 20% { opacity: .75; } 80% { opacity: .65; } 100% { transform: translate(8px,24px); opacity: 0; } }
+@keyframes fallC { 0% { transform: translate(0,-18px); opacity: 0; } 16% { opacity: .8; } 84% { opacity: .65; } 100% { transform: translate(-6px,28px); opacity: 0; } }
+
+.route { animation: route 6s linear infinite; }
+.pinPulse { animation: pinPulse 3.2s ease-in-out infinite; }
+@keyframes route { to { stroke-dashoffset: -80; } }
+@keyframes pinPulse { 0%,100% { opacity: .35; } 50% { opacity: .88; } }
+@media (prefers-reduced-motion: reduce) { .route,.pinPulse { animation: none !important; } }
+
+@media (prefers-reduced-motion: reduce) { .bob-a,.bob-b,.bob-c,.tw1,.tw2,.tw3,.live,.flake-a,.flake-b,.flake-c { animation: none !important; } }
 </style>
 <defs>
 <clipPath id="clip"><rect width="1200" height="316" rx="26"/></clipPath>
 
-<linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06101F"/><stop offset=".55" stop-color="#091B34"/><stop offset="1" stop-color="#0E2A4E"/></linearGradient>
-<radialGradient id="fHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#38BDF8" stop-opacity=".34"/><stop offset=".55" stop-color="#1D4ED8" stop-opacity=".12"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient>
-<radialGradient id="fWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD60A" stop-opacity=".22"/><stop offset="1" stop-color="#FFD60A" stop-opacity="0"/></radialGradient>
-<linearGradient id="fMapTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12406C" stop-opacity=".92"/><stop offset="1" stop-color="#0A2444" stop-opacity=".92"/></linearGradient>
-<linearGradient id="fPlaneTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BAE6FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
-<linearGradient id="fPlaneLow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient>
+<linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#040F24"/><stop offset=".55" stop-color="#071A38"/><stop offset="1" stop-color="#0D2B54"/></linearGradient>
+<radialGradient id="fHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5EC8FF" stop-opacity=".36"/><stop offset=".55" stop-color="#2F7FC4" stop-opacity=".13"/><stop offset="1" stop-color="#2F7FC4" stop-opacity="0"/></radialGradient>
+<radialGradient id="fMint" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4EF0C0" stop-opacity=".22"/><stop offset="1" stop-color="#4EF0C0" stop-opacity="0"/></radialGradient>
+<radialGradient id="fViolet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8B9CFF" stop-opacity=".2"/><stop offset="1" stop-color="#8B9CFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="fMapTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A67A0" stop-opacity=".95"/><stop offset=".55" stop-color="#164270" stop-opacity=".95"/><stop offset="1" stop-color="#0B2B53" stop-opacity=".96"/></linearGradient>
+<linearGradient id="fPlaneTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DFF6FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="fPlaneLow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2F8CD4"/><stop offset="1" stop-color="#8FE3FF"/></linearGradient>
+<linearGradient id="fAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4EF0C0" stop-opacity="0"/><stop offset=".5" stop-color="#8FE3FF" stop-opacity=".34"/><stop offset="1" stop-color="#8B9CFF" stop-opacity="0"/></linearGradient>
 <filter id="fBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-<filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000814" flood-opacity=".55"/></filter>
+<filter id="fAuroraBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000712" flood-opacity=".55"/></filter>
 <filter id="fDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<pattern id="fDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#7DD3FC" opacity=".5"/></pattern>
+<pattern id="fDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#8FE3FF" opacity=".45"/></pattern>
 
 </defs>
 <g clip-path="url(#clip)">
@@ -33,93 +51,99 @@
 <rect width="1200" height="316" fill="url(#fDots)" opacity=".32"/>
 <circle cx="1130" cy="310" r="220" fill="url(#fHalo)" opacity=".5"/>
 
-<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#0E2544" fill-opacity=".6">04</text>
+<text x="1142" y="108" text-anchor="end" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="156" font-weight="800" letter-spacing="-8" fill="#0F345E" fill-opacity=".6">04</text>
 
+<g transform="translate(0,-12)">
 <circle cx="965" cy="165" r="255" fill="url(#fHalo)"/>
-<circle cx="1030" cy="96" r="150" fill="url(#fWarm)"/>
+<circle cx="1064" cy="288" r="170" fill="url(#fMint)" opacity=".8"/>
+<circle cx="936" cy="70" r="160" fill="url(#fViolet)" opacity=".8"/>
+<g filter="url(#fAuroraBlur)" class="tw2"><path d="M 724 96 C 850 46 1000 22 1180 76 L 1180 104 C 1014 54 860 76 746 124 Z" fill="url(#fAurora)"/></g>
 
-<ellipse cx="842" cy="56" rx="54" ry="13" fill="#7DD3FC" opacity=".09"/>
-<ellipse cx="880" cy="70" rx="34" ry="9" fill="#7DD3FC" opacity=".07"/>
-<ellipse cx="1084" cy="270" rx="40" ry="10" fill="#7DD3FC" opacity=".08"/>
-
-
-<ellipse cx="958" cy="320" rx="160" ry="15" fill="#000000" opacity=".5" filter="url(#fBlur)"/>
-<ellipse cx="958" cy="240" rx="170" ry="80" fill="#38BDF8" opacity=".1" filter="url(#fBlur)"/>
-<polygon points="798,240 958,312 958,320 798,248" fill="#0A2A4A" stroke="#38BDF8" stroke-opacity=".3" stroke-width="1"/>
-<polygon points="958,312 1118,240 1118,248 958,320" fill="#0D345A" stroke="#38BDF8" stroke-opacity=".3" stroke-width="1"/>
-<polygon points="958,168 1118,240 958,312 798,240" fill="url(#fMapTop)" stroke="#38BDF8" stroke-opacity=".6" stroke-width="1.3"/>
-<line x1="824.7" y1="228.0" x2="984.7" y2="300.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="824.7" y1="252.0" x2="984.7" y2="180.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="851.3" y1="216.0" x2="1011.3" y2="288.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="851.3" y1="264.0" x2="1011.3" y2="192.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="878.0" y1="204.0" x2="1038.0" y2="276.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="878.0" y1="276.0" x2="1038.0" y2="204.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="904.7" y1="192.0" x2="1064.7" y2="264.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="904.7" y1="288.0" x2="1064.7" y2="216.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="931.3" y1="180.0" x2="1091.3" y2="252.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/><line x1="931.3" y1="300.0" x2="1091.3" y2="228.0" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="1.0"/>
-<line x1="878.0" y1="204.0" x2="1038.0" y2="276.0" stroke="#7DD3FC" stroke-opacity=".28" stroke-width="1.2"/><line x1="878.0" y1="276.0" x2="1038.0" y2="204.0" stroke="#7DD3FC" stroke-opacity=".28" stroke-width="1.2"/>
-
-<path d="M 913.2 256.2 Q 924 220 950.0 190.0" fill="none" stroke="#FFD60A" stroke-opacity=".62" stroke-width="1.7" stroke-dasharray="2 6" stroke-linecap="round"/>
-<path d="M 913.2 256.2 Q 968 262 1025.2 272.2" fill="none" stroke="#7DD3FC" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-<path d="M 950.0 184.0 Q 982 194 998.0 216.8" fill="none" stroke="#7DD3FC" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<ellipse cx="842" cy="56" rx="54" ry="13" fill="#8FE3FF" opacity=".09"/>
+<ellipse cx="880" cy="70" rx="34" ry="9" fill="#8FE3FF" opacity=".07"/>
+<ellipse cx="1084" cy="270" rx="40" ry="10" fill="#8FE3FF" opacity=".08"/>
+<ellipse cx="922" cy="138" rx="44" ry="9" fill="#DFF3FF" opacity=".06"/>
 
 
-<ellipse class="pinPulse" cx="950.0" cy="186.0" rx="15" ry="5.5" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
-<ellipse cx="950.0" cy="186.0" rx="9" ry="3.4" fill="#38BDF8" opacity=".4"/>
-<circle cx="950.0" cy="186.0" r="2.2" fill="#E0F2FE"/>
-<line x1="950.0" y1="184.0" x2="950.0" y2="165.0" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-<circle cx="950.0" cy="150.0" r="16.5" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
-<text x="950.0" y="154.0" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#E0F2FE">DEL</text>
+<ellipse cx="958" cy="322" rx="160" ry="15" fill="#00040E" opacity=".52" filter="url(#fBlur)"/>
+<ellipse cx="958" cy="240" rx="172" ry="82" fill="#5EC8FF" opacity=".13" filter="url(#fBlur)"/>
+<polygon points="798,240 958,312 958,320 798,248" fill="#0C2F58" stroke="#8FE3FF" stroke-opacity=".34" stroke-width="1"/>
+<polygon points="958,312 1118,240 1118,248 958,320" fill="#103A66" stroke="#8FE3FF" stroke-opacity=".34" stroke-width="1"/>
+<polygon points="958,168 1118,240 958,312 798,240" fill="url(#fMapTop)" stroke="#A9E2FF" stroke-opacity=".62" stroke-width="1.3"/>
+<line x1="824.7" y1="228.0" x2="984.7" y2="300.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="824.7" y1="252.0" x2="984.7" y2="180.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="851.3" y1="216.0" x2="1011.3" y2="288.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="851.3" y1="264.0" x2="1011.3" y2="192.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="878.0" y1="204.0" x2="1038.0" y2="276.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="878.0" y1="276.0" x2="1038.0" y2="204.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="904.7" y1="192.0" x2="1064.7" y2="264.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="904.7" y1="288.0" x2="1064.7" y2="216.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="931.3" y1="180.0" x2="1091.3" y2="252.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/><line x1="931.3" y1="300.0" x2="1091.3" y2="228.0" stroke="#8FE3FF" stroke-opacity=".18" stroke-width="1.0"/>
+<line x1="878.0" y1="204.0" x2="1038.0" y2="276.0" stroke="#B7E8FF" stroke-opacity=".3" stroke-width="1.2"/><line x1="878.0" y1="276.0" x2="1038.0" y2="204.0" stroke="#B7E8FF" stroke-opacity=".3" stroke-width="1.2"/>
 
-<ellipse class="pinPulse" cx="998.0" cy="214.8" rx="15" ry="5.5" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
-<ellipse cx="998.0" cy="214.8" rx="9" ry="3.4" fill="#38BDF8" opacity=".4"/>
-<circle cx="998.0" cy="214.8" r="2.2" fill="#E0F2FE"/>
-<line x1="998.0" y1="212.8" x2="998.0" y2="193.8" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-<circle cx="998.0" cy="178.8" r="16.5" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
-<text x="998.0" y="182.8" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#E0F2FE">BOM</text>
+<g opacity=".95">
+  <polygon points="820,226 834,206 848,226" fill="#0F3059"/>
+  <polygon points="834,206 828,216 832,214 836,219 841,214 837,210" fill="#E6F8FF" opacity=".9"/>
+  <polygon points="842,234 854,218 866,234" fill="#0D2B50"/>
+  <polygon points="854,218 849,226 852,224 855,228 859,224 856,221" fill="#CBEDFF" opacity=".82"/>
+</g>
 
-<ellipse class="pinPulse" cx="913.2" cy="260.2" rx="15" ry="5.5" fill="none" stroke="#FFD60A" stroke-width="1.4"/>
-<ellipse cx="913.2" cy="260.2" rx="9" ry="3.4" fill="#FFD60A" opacity=".4"/>
-<circle cx="913.2" cy="260.2" r="2.2" fill="#E0F2FE"/>
-<line x1="913.2" y1="258.2" x2="913.2" y2="239.2" stroke="#FEF3C7" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-<circle cx="913.2" cy="224.2" r="16.5" fill="#FFD60A" stroke="#FEF3C7" stroke-width="1.6"/>
-<text x="913.2" y="228.2" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#1C1917">BLR</text>
 
-<ellipse class="pinPulse" cx="1025.2" cy="270.2" rx="15" ry="5.5" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
-<ellipse cx="1025.2" cy="270.2" rx="9" ry="3.4" fill="#38BDF8" opacity=".4"/>
-<circle cx="1025.2" cy="270.2" r="2.2" fill="#E0F2FE"/>
-<line x1="1025.2" y1="268.2" x2="1025.2" y2="249.2" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-<circle cx="1025.2" cy="234.2" r="16.5" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
-<text x="1025.2" y="238.2" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#E0F2FE">GOA</text>
+<path class="route" d="M 913.2 256.2 Q 924 220 950.0 190.0" fill="none" stroke="#4EF0C0" stroke-opacity=".78" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<path class="route" d="M 913.2 256.2 Q 968 262 1025.2 272.2" fill="none" stroke="#8FE3FF" stroke-opacity=".52" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<path class="route" d="M 950.0 184.0 Q 982 194 998.0 216.8" fill="none" stroke="#8FE3FF" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+
+<ellipse class="pinPulse" cx="950.0" cy="186.0" rx="15" ry="5.5" fill="none" stroke="#8FE3FF" stroke-width="1.4"/>
+<ellipse cx="950.0" cy="186.0" rx="9" ry="3.4" fill="#8FE3FF" opacity=".42"/>
+<circle cx="950.0" cy="186.0" r="2.2" fill="#FFFFFF"/>
+<line x1="950.0" y1="184.0" x2="950.0" y2="165.0" stroke="#8FE3FF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<circle cx="950.0" cy="150.0" r="16.5" fill="#0A2446" stroke="#8FE3FF" stroke-width="1.6"/>
+<text x="950.0" y="154.0" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#EAF7FF">DEL</text>
+
+<ellipse class="pinPulse" cx="998.0" cy="214.8" rx="15" ry="5.5" fill="none" stroke="#8FE3FF" stroke-width="1.4"/>
+<ellipse cx="998.0" cy="214.8" rx="9" ry="3.4" fill="#8FE3FF" opacity=".42"/>
+<circle cx="998.0" cy="214.8" r="2.2" fill="#FFFFFF"/>
+<line x1="998.0" y1="212.8" x2="998.0" y2="193.8" stroke="#8FE3FF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<circle cx="998.0" cy="178.8" r="16.5" fill="#0A2446" stroke="#8FE3FF" stroke-width="1.6"/>
+<text x="998.0" y="182.8" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#EAF7FF">BOM</text>
+
+<ellipse class="pinPulse" cx="913.2" cy="260.2" rx="15" ry="5.5" fill="none" stroke="#4EF0C0" stroke-width="1.4"/>
+<ellipse cx="913.2" cy="260.2" rx="9" ry="3.4" fill="#4EF0C0" opacity=".42"/>
+<circle cx="913.2" cy="260.2" r="2.2" fill="#FFFFFF"/>
+<line x1="913.2" y1="258.2" x2="913.2" y2="239.2" stroke="#EFFFFA" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<circle cx="913.2" cy="224.2" r="16.5" fill="#4EF0C0" stroke="#EFFFFA" stroke-width="1.6"/>
+<text x="913.2" y="228.2" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#04251C">BLR</text>
+
+<ellipse class="pinPulse" cx="1025.2" cy="270.2" rx="15" ry="5.5" fill="none" stroke="#8FE3FF" stroke-width="1.4"/>
+<ellipse cx="1025.2" cy="270.2" rx="9" ry="3.4" fill="#8FE3FF" opacity=".42"/>
+<circle cx="1025.2" cy="270.2" r="2.2" fill="#FFFFFF"/>
+<line x1="1025.2" y1="268.2" x2="1025.2" y2="249.2" stroke="#8FE3FF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<circle cx="1025.2" cy="234.2" r="16.5" fill="#0A2446" stroke="#8FE3FF" stroke-width="1.6"/>
+<text x="1025.2" y="238.2" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="11.5" font-weight="700" fill="#EAF7FF">GOA</text>
 
 
 
 <g transform="rotate(-10 960 184)">
-  <ellipse cx="960" cy="184" rx="154" ry="53" fill="none" stroke="#38BDF8" stroke-opacity=".16" stroke-width="6"/>
-  <ellipse cx="960" cy="184" rx="154" ry="53" fill="none" stroke="#7DD3FC" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round"/>
-  <g><animateMotion dur="11s" repeatCount="indefinite" rotate="auto" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="26" fill="#38BDF8" opacity=".22" filter="url(#fBlur)"/>
+  <ellipse cx="960" cy="184" rx="154" ry="53" fill="none" stroke="#5EC8FF" stroke-opacity=".15" stroke-width="6"/>
+  <ellipse cx="960" cy="184" rx="154" ry="53" fill="none" stroke="#8FE3FF" stroke-opacity=".58" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g><animateMotion dur="11s" repeatCount="indefinite" rotate="auto" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="26" fill="#5EC8FF" opacity=".26" filter="url(#fBlur)"/>
 <g transform="translate(0 0) scale(1.22)">
-  <polygon points="28,0 -22,-16 -7,-1.5" fill="url(#fPlaneTop)" stroke="#E0F2FE" stroke-width=".7" stroke-linejoin="round"/>
-  <polygon points="28,0 -7,-1.5 -17,13" fill="url(#fPlaneLow)" stroke="#BAE6FD" stroke-width=".7" stroke-linejoin="round"/>
-  <polygon points="28,0 -7,-1.5 -12,2" fill="#0284C7" opacity=".9"/>
-  <line x1="27" y1="0" x2="-7" y2="-1.5" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".7"/>
+  <polygon points="28,0 -22,-16 -7,-1.5" fill="url(#fPlaneTop)" stroke="#FFFFFF" stroke-width=".8" stroke-linejoin="round"/>
+  <polygon points="28,0 -7,-1.5 -17,13" fill="url(#fPlaneLow)" stroke="#DFF6FF" stroke-width=".7" stroke-linejoin="round"/>
+  <polygon points="28,0 -7,-1.5 -12,2" fill="#1E6DB0" opacity=".92"/>
+  <line x1="27" y1="0" x2="-7" y2="-1.5" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".8"/>
 </g>
 </g>
-  <g><animateMotion dur="7.5s" begin="-2s" repeatCount="indefinite" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="3.2" fill="#FDE68A" filter="url(#fDot)"/></g>
-  <g><animateMotion dur="7.5s" begin="-5.75s" repeatCount="indefinite" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="2.8" fill="#7DD3FC" filter="url(#fDot)"/></g>
+  <g><animateMotion dur="7.5s" begin="-2s" repeatCount="indefinite" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="3.2" fill="#DFF3FF" filter="url(#fDot)"/></g>
+  <g><animateMotion dur="7.5s" begin="-5.75s" repeatCount="indefinite" path="M 806 184 A 154 53 0 1 1 1114 184 A 154 53 0 1 1 806 184"/><circle r="2.8" fill="#4EF0C0" filter="url(#fDot)"/></g>
 </g>
 
 
 <g class="bob-a"><g filter="url(#fShadow)">
-  <rect x="1010" y="52" width="124" height="54" rx="13" fill="#FFD60A"/>
-  <circle cx="1119" cy="66" r="3.6" fill="#B45309" opacity=".55"/>
-  <text x="1024" y="71" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7C4A06">EST. FARE</text>
-  <text x="1024" y="95" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#1C1917">₹5,842</text>
+  <rect x="1010" y="52" width="124" height="54" rx="13" fill="#EDF9FF"/>
+  <circle cx="1119" cy="66" r="3.6" fill="#4EF0C0"/>
+  <text x="1024" y="71" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#2E5E8B">EST. FARE</text>
+  <text x="1024" y="95" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#071B36">₹5,842</text>
 </g></g>
 
-
-<g class="tw1"><path d="M782 156 l0 -12 M776 150 l12 0" stroke="#FFD60A" stroke-width="1.8" stroke-linecap="round"/></g>
-<g class="tw2"><path d="M1146 142 l0 -12 M1140 136 l12 0" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round"/></g>
-<g class="tw3"><path d="M798 292 l0 -11 M792.5 286.5 l11 0" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round"/></g>
-<g class="tw2"><circle cx="1128" cy="294" r="3" fill="#FFD60A"/></g>
-<g class="tw1"><circle cx="886" cy="34" r="2.6" fill="#7DD3FC"/></g>
-<g class="tw3"><circle cx="858" cy="146" r="2.6" fill="#FFD60A"/></g>
-<g class="tw2"><circle cx="1102" cy="122" r="2.4" fill="#7DD3FC"/></g>
-
-
-<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#7DD3FC"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#7DD3FC">APPLIED MACHINE LEARNING</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.4" fill="#F8FAFC">Flight Price Prediction</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#C9D9EE">An XGBoost fare estimator trained on 300K flight</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#C9D9EE">records — shipped as a live Streamlit dashboard.</text><rect x="64" y="222" width="129" height="36" rx="11" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.2"/><text x="128.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#0B1B33">● Live demo</text><rect x="203" y="222" width="111" height="36" rx="11" fill="#0F2745" stroke="#2A4D78" stroke-width="1.2"/><text x="258.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C7E2FB">R² 0.9509</text><rect x="324" y="222" width="148" height="36" rx="11" fill="#0F2745" stroke="#2A4D78" stroke-width="1.2"/><text x="398.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C7E2FB">MAE ₹2,553.91</text><rect x="482" y="222" width="138" height="36" rx="11" fill="#0F2745" stroke="#2A4D78" stroke-width="1.2"/><text x="551.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C7E2FB">300K records</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#93B4D8">Python · XGBoost · scikit-learn · Streamlit · 69 features</text>
+<g class="tw1"><g transform="translate(782 156)" opacity="0.85"><g stroke="#8FE3FF" stroke-width="1.5" stroke-linecap="round" fill="none"><line x1="-7.50" y1="0" x2="7.50" y2="0" transform="rotate(0)"/><line x1="-7.50" y1="0" x2="7.50" y2="0" transform="rotate(60)"/><line x1="-7.50" y1="0" x2="7.50" y2="0" transform="rotate(120)"/><line x1="4.65" y1="0.00" x2="6.60" y2="-1.52"/><line x1="4.65" y1="0.00" x2="6.60" y2="1.52"/><line x1="2.33" y1="4.03" x2="4.62" y2="4.95"/><line x1="2.33" y1="4.03" x2="1.98" y2="6.48"/><line x1="-2.32" y1="4.03" x2="-1.98" y2="6.48"/><line x1="-2.32" y1="4.03" x2="-4.62" y2="4.95"/><line x1="-4.65" y1="0.00" x2="-6.60" y2="1.52"/><line x1="-4.65" y1="0.00" x2="-6.60" y2="-1.52"/><line x1="-2.33" y1="-4.03" x2="-4.62" y2="-4.95"/><line x1="-2.33" y1="-4.03" x2="-1.98" y2="-6.48"/><line x1="2.33" y1="-4.03" x2="1.98" y2="-6.48"/><line x1="2.33" y1="-4.03" x2="4.62" y2="-4.95"/></g></g></g><g class="tw2"><g transform="translate(1148 142)" opacity="0.85"><g stroke="#4EF0C0" stroke-width="1.4" stroke-linecap="round" fill="none"><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(0)"/><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(60)"/><line x1="-7.00" y1="0" x2="7.00" y2="0" transform="rotate(120)"/><line x1="4.34" y1="0.00" x2="6.16" y2="-1.42"/><line x1="4.34" y1="0.00" x2="6.16" y2="1.42"/><line x1="2.17" y1="3.76" x2="4.31" y2="4.62"/><line x1="2.17" y1="3.76" x2="1.85" y2="6.05"/><line x1="-2.17" y1="3.76" x2="-1.85" y2="6.05"/><line x1="-2.17" y1="3.76" x2="-4.31" y2="4.62"/><line x1="-4.34" y1="0.00" x2="-6.16" y2="1.42"/><line x1="-4.34" y1="0.00" x2="-6.16" y2="-1.42"/><line x1="-2.17" y1="-3.76" x2="-4.31" y2="-4.62"/><line x1="-2.17" y1="-3.76" x2="-1.85" y2="-6.05"/><line x1="2.17" y1="-3.76" x2="1.85" y2="-6.05"/><line x1="2.17" y1="-3.76" x2="4.31" y2="-4.62"/></g></g></g><g class="tw3"><g transform="translate(798 292)" opacity="0.8"><g stroke="#DFF3FF" stroke-width="1.2" stroke-linecap="round" fill="none"><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(0)"/><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(60)"/><line x1="-6.00" y1="0" x2="6.00" y2="0" transform="rotate(120)"/><line x1="3.72" y1="0.00" x2="5.28" y2="-1.22"/><line x1="3.72" y1="0.00" x2="5.28" y2="1.22"/><line x1="1.86" y1="3.22" x2="3.70" y2="3.96"/><line x1="1.86" y1="3.22" x2="1.58" y2="5.18"/><line x1="-1.86" y1="3.22" x2="-1.58" y2="5.18"/><line x1="-1.86" y1="3.22" x2="-3.70" y2="3.96"/><line x1="-3.72" y1="0.00" x2="-5.28" y2="1.22"/><line x1="-3.72" y1="0.00" x2="-5.28" y2="-1.22"/><line x1="-1.86" y1="-3.22" x2="-3.70" y2="-3.96"/><line x1="-1.86" y1="-3.22" x2="-1.58" y2="-5.18"/><line x1="1.86" y1="-3.22" x2="1.58" y2="-5.18"/><line x1="1.86" y1="-3.22" x2="3.70" y2="-3.96"/></g></g></g><g class="tw2"><g transform="translate(886 38)" opacity="0.8"><g stroke="#8FE3FF" stroke-width="1.1" stroke-linecap="round" fill="none"><line x1="-5.50" y1="0" x2="5.50" y2="0" transform="rotate(0)"/><line x1="-5.50" y1="0" x2="5.50" y2="0" transform="rotate(60)"/><line x1="-5.50" y1="0" x2="5.50" y2="0" transform="rotate(120)"/><line x1="3.41" y1="0.00" x2="4.84" y2="-1.12"/><line x1="3.41" y1="0.00" x2="4.84" y2="1.12"/><line x1="1.71" y1="2.95" x2="3.39" y2="3.63"/><line x1="1.71" y1="2.95" x2="1.45" y2="4.75"/><line x1="-1.70" y1="2.95" x2="-1.45" y2="4.75"/><line x1="-1.70" y1="2.95" x2="-3.39" y2="3.63"/><line x1="-3.41" y1="0.00" x2="-4.84" y2="1.12"/><line x1="-3.41" y1="0.00" x2="-4.84" y2="-1.12"/><line x1="-1.71" y1="-2.95" x2="-3.39" y2="-3.63"/><line x1="-1.71" y1="-2.95" x2="-1.45" y2="-4.75"/><line x1="1.71" y1="-2.95" x2="1.45" y2="-4.75"/><line x1="1.71" y1="-2.95" x2="3.39" y2="-3.63"/></g></g></g><circle class="tw2" cx="1128" cy="294" r="3" fill="#8FE3FF"/><circle class="tw3" cx="858" cy="146" r="2.6" fill="#4EF0C0"/><circle class="tw1" cx="1102" cy="122" r="2.4" fill="#DFF3FF"/><circle class="tw1" cx="784" cy="62" r="2.2" fill="#FFFFFF"/>
+<g transform="translate(786 110)"><g class="flake-a"><circle r="2.01" fill="#DFF3FF" opacity=".82"/></g></g><g transform="translate(830 188)"><g class="flake-b"><circle r="2.07" fill="#8FE3FF" opacity=".82"/></g></g><g transform="translate(1128 174)"><g class="flake-c"><circle r="2.24" fill="#FFFFFF" opacity=".82"/></g></g><g transform="translate(1160 130)"><g class="flake-a"><circle r="1.75" fill="#DFF3FF" opacity=".82"/></g></g><g transform="translate(1038 148)"><g class="flake-b"><circle r="2.09" fill="#8FE3FF" opacity=".82"/></g></g><g transform="translate(892 276)"><g class="flake-c"><circle r="2.30" fill="#FFFFFF" opacity=".82"/></g></g><g transform="translate(1010 294)"><g class="flake-a"><circle r="2.32" fill="#DFF3FF" opacity=".82"/></g></g><g transform="translate(1152 232)"><g class="flake-b"><circle r="1.67" fill="#8FE3FF" opacity=".82"/></g></g><g transform="translate(768 206)"><g class="flake-c"><circle r="2.09" fill="#FFFFFF" opacity=".82"/></g></g><g transform="translate(946 20)"><g class="flake-a"><circle r="2.06" fill="#DFF3FF" opacity=".82"/></g></g>
 </g>
-<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#1D3A5F" stroke-width="1.5"/>
+
+<rect x="64" y="46" width="26" height="3" rx="1.5" fill="#8FE3FF"/><text x="100" y="55" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#8FE3FF">APPLIED MACHINE LEARNING</text><text x="62" y="118" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.4" fill="#F4FBFF">Flight Price Prediction</text><text x="64" y="160" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#C4DEF5">An XGBoost fare estimator trained on 300K flight</text><text x="64" y="188" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#C4DEF5">records — shipped as a live Streamlit dashboard.</text><rect x="64" y="222" width="129" height="36" rx="11" fill="#4EF0C0" stroke="#4EF0C0" stroke-width="1.2"/><text x="128.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#04251C">● Live demo</text><rect x="203" y="222" width="111" height="36" rx="11" fill="#0A2446" stroke="#2A5B8A" stroke-width="1.2"/><text x="258.5" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C9E6FF">R² 0.9509</text><rect x="324" y="222" width="148" height="36" rx="11" fill="#0A2446" stroke="#2A5B8A" stroke-width="1.2"/><text x="398.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C9E6FF">MAE ₹2,553.91</text><rect x="482" y="222" width="138" height="36" rx="11" fill="#0A2446" stroke="#2A5B8A" stroke-width="1.2"/><text x="551.0" y="245" text-anchor="middle" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C9E6FF">300K records</text><text x="64" y="288" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing=".2" fill="#7FB3DB">Python · XGBoost · scikit-learn · Streamlit · 69 features</text>
+</g>
+<rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="25.25" fill="none" stroke="#1D4575" stroke-width="1.5"/>
 </svg>
