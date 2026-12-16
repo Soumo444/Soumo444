@@ -1,47 +1,62 @@
-import os, random
-random.seed(4)
+<img width="100%" src="assets/hero-winter.svg" alt="Soumojit Sarkar: Data Science, Machine Learning and Agentic AI. I turn messy data into decisions, and models into products people use."/>
 
-def snow(n,h,r,dur,op):
-    s=''
-    for _ in range(n):
-        x,y,d=random.randint(0,1200),random.randint(0,h),dur*random.uniform(.8,1.2)
-        c=f'<circle cx="{x}" cy="{y}" r="{r*random.uniform(.6,1.3):.1f}"/>'
-        s+=f'<g opacity="{op}"><g class="f" style="animation-duration:{d:.1f}s;animation-delay:-{random.uniform(0,d):.1f}s">{c}</g></g>'
-    return f'<g fill="#fff">{s}</g>'
+## ❄️ About
 
-def tree(x,y,s):
-    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 -90L-34 -20H0Z M0 -60L-42 15H0Z" fill="#2b6f86"/><path d="M0 -90L34 -20H0Z M0 -60L42 15H0Z" fill="#17475f"/><path d="M0 -90L-13 -62L0 -68L13 -62Z" fill="#eaf8ff"/></g>'
+Data science and AI builder in **Kolkata, India**. I take messy data, find the signal, and ship it as something people actually use: RAG apps, autonomous agents, ML models and decision-ready dashboards.
 
-def cube(x,y,s,d):
-    return f'<g transform="translate({x} {y}) scale({s})"><g class="b" style="animation-delay:-{d}s"><path d="M0 -50L50 -25L0 0L-50 -25Z" fill="#e6f9ff"/><path d="M-50 -25L0 0V56L-50 31Z" fill="#6cc7ee"/><path d="M50 -25L0 0V56L50 31Z" fill="#2f7fc4"/><path d="M-50 -25L0 0L50 -25M0 0V56" fill="none" stroke="#fff" opacity=".8"/></g></g>'
+**12 projects** · **7 live builds** · **1 npm package** · **97.4% best classifier accuracy**
 
-def svg(h,title,body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {h}" role="img" aria-label="{title}" font-family="'Segoe UI',Ubuntu,sans-serif">
-<style>.f{{animation:f linear infinite}}@keyframes f{{from{{transform:translate(0,-{h}px)}}50%{{transform:translate(18px,0)}}to{{transform:translate(0,{h}px)}}}}
-.b{{animation:b 5s ease-in-out infinite}}@keyframes b{{50%{{transform:translateY(-14px)}}}}
-.a{{animation:a 9s ease-in-out infinite alternate}}@keyframes a{{to{{transform:translateX(70px);opacity:.25}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07152e"/><stop offset="1" stop-color="#1b4a75"/></linearGradient>
-<filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="18"/></filter><clipPath id="c"><rect width="1200" height="{h}" rx="20"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="1200" height="{h}" fill="url(#sky)"/>{body}</g></svg>'''
+## 🏔️ Featured work
 
-hero = (
- '<g filter="url(#blur)" fill="none" stroke-width="26" opacity=".55"><path class="a" d="M380 90Q620 0 800 80T1180 50" stroke="#4ef0c0"/><path class="a" style="animation-delay:-4s" d="M520 140Q760 60 940 120T1200 110" stroke="#8b7cf6"/></g>'
- + snow(45,420,1.4,16,.6)
- + '<path d="M0 330L190 205L330 300L520 215L700 320L900 190L1200 320V420H0Z" fill="#245a84"/><path d="M190 205L150 232L190 225L225 229ZM900 190L850 222L898 213L950 212ZM520 215L485 234L520 231L558 235Z" fill="#dff3ff"/>'
- + '<path d="M0 350Q250 300 560 355T1200 330V420H0Z" fill="#a9d4ee"/>'
- + tree(680,345,.8)+tree(735,362,1.1)+tree(1125,355,1.25)+tree(1070,340,.7)
- + '<ellipse cx="920" cy="352" rx="125" ry="20" fill="#0b2a4a" opacity=".25"/>'
- + cube(920,262,1.25,0)+cube(835,170,.55,1.6)+cube(1020,135,.7,3.1)
- + '<path d="M0 385Q300 345 650 395T1200 375V420H0Z" fill="#f2fbff"/>'
- + '<g fill="#fff"><text x="70" y="145" font-size="76" font-weight="800">Soumojit Sarkar</text><text x="72" y="198" font-size="24" fill="#8fe3ff">Data Science, Machine Learning and Agentic AI</text><text x="72" y="248" font-size="21">I turn messy data into decisions,</text><text x="72" y="277" font-size="21">and models into products people use.</text></g>'
- + snow(40,420,3,9,.85))
+<a href="https://github.com/Soumo444/ncert-bio-tutor"><img width="100%" src="assets/project-ncert-bio-tutor.svg" alt="NCERT Bio Tutor: a RAG study assistant with chapter and page citations. hit@6 1.00, MRR 0.974."/></a>
+<p align="right"><a href="https://github.com/Soumo444/ncert-bio-tutor">Source</a> · <a href="https://ncert-bio-tutor.onrender.com">Live demo</a></p>
 
-footer = (snow(35,170,2,8,.8)
- + '<path d="M0 135Q300 95 600 135T1200 120V170H0Z" fill="#f2fbff"/>'
- + tree(110,135,.75)+tree(165,142,.5)+tree(1040,138,.55)+tree(1100,130,.8)
- + '<text x="600" y="75" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">Data, decisions, delivery</text>')
+<a href="https://github.com/Soumo444/autogen-personal-assistant"><img width="100%" src="assets/project-autogen-assistant.svg" alt="AutoGen Assistant: a multi-agent assistant for Gmail, Calendar, weather and web search."/></a>
+<p align="right"><a href="https://github.com/Soumo444/autogen-personal-assistant">Source</a> · <a href="https://autogen-assistant.onrender.com">Live demo</a></p>
 
-os.makedirs('assets', exist_ok=True)
-open('assets/hero-winter.svg','w',encoding='utf-8').write(svg(420,'Soumojit Sarkar: Data Science, Machine Learning and Agentic AI',hero))
-open('assets/footer-winter.svg','w',encoding='utf-8').write(svg(170,'Data, decisions, delivery',footer))
+<a href="https://github.com/Soumo444/ctx-gen"><img width="100%" src="assets/project-ctx-gen.svg" alt="ctx-gen: writes a token-optimized project-context.md for Cursor, Copilot and Claude."/></a>
+<p align="right"><a href="https://github.com/Soumo444/ctx-gen">Source</a> · <a href="https://www.npmjs.com/package/@soumo444/ctx-gen">npm</a></p>
+
+<a href="https://github.com/Soumo444/Flight-price-prediction"><img width="100%" src="assets/project-flight-price.svg" alt="Flight Price Prediction: XGBoost fare estimator, R² 0.9509, MAE ₹2,553.91."/></a>
+<p align="right"><a href="https://github.com/Soumo444/Flight-price-prediction">Source</a> · <a href="https://flight-price-prediction-444.streamlit.app/">Live demo</a></p>
+
+<a href="https://github.com/Soumo444/Customer-Churn-Business-Analysis"><img width="100%" src="assets/project-customer-churn.svg" alt="Customer Churn Intelligence: SQL KPIs and an XGBoost churn model, 90% accuracy, 0.86 ROC-AUC."/></a>
+<p align="right"><a href="https://github.com/Soumo444/Customer-Churn-Business-Analysis">Source</a> · <a href="https://customer-churn-business-analysis-vtb7gvwpkvhdrtjpddnz62.streamlit.app/">Live demo</a></p>
+
+## 🌨️ More shipped
+
+| Project | What it does |
+| --- | --- |
+| [DataCo Supply Chain](https://github.com/Soumo444/DataCo-Supply-Chain-Analytics) | Audited 180,519 orders, built 12+ business queries and a 3-page Power BI suite exposing a 54.82% late-delivery rate |
+| [AI Meeting Assistant](https://github.com/Soumo444/ai-meeting-assistant) · [live](https://ai-meeting-assistant-byz2.onrender.com) | Recordings to summaries, decisions and action items with Whisper large-v3 and GPT-OSS 120B |
+| [Spam Email Detector](https://github.com/Soumo444/Spam_Email_Detector) · [live](https://spam-email-detector-vfib.onrender.com/docs) | TF-IDF and Naive Bayes, 97.4% accuracy, 100% spam precision, FastAPI |
+| [Math Score Predictor](https://github.com/Soumo444/ml_project) · [live](http://Student-math-score-env.eba-2bxkhthf.ap-southeast-2.elasticbeanstalk.com/) | scikit-learn and Flask, deployed on AWS with CodePipeline and Docker |
+| [E-Commerce Analytics](https://github.com/Soumo444/ecommerce-sales-analytics) | 54.38K+ transactions and $158M net revenue in Power BI |
+| [Zomato Bangalore](https://github.com/Soumo444/Zomato_Bangalore_Project) | 50K+ restaurants profiled for pricing, ratings and demand |
+| [FIFA World Cup 2026](https://github.com/Soumo444/world-26-data-analysis) | Player, team, passing and market-value exploration |
+
+## 🧊 Toolkit
+
+**Data science and ML**<br>
+![Python](https://img.shields.io/badge/Python-DFF3FF?style=flat-square&logo=python&logoColor=07152E) ![SQL](https://img.shields.io/badge/SQL-DFF3FF?style=flat-square&logo=mysql&logoColor=07152E) ![Pandas](https://img.shields.io/badge/Pandas-DFF3FF?style=flat-square&logo=pandas&logoColor=07152E) ![NumPy](https://img.shields.io/badge/NumPy-DFF3FF?style=flat-square&logo=numpy&logoColor=07152E) ![scikit-learn](https://img.shields.io/badge/scikit--learn-DFF3FF?style=flat-square&logo=scikitlearn&logoColor=07152E) ![XGBoost](https://img.shields.io/badge/XGBoost-DFF3FF?style=flat-square) ![Power BI](https://img.shields.io/badge/Power_BI-DFF3FF?style=flat-square)
+
+**Generative AI and agents**<br>
+![RAG](https://img.shields.io/badge/RAG-8FE3FF?style=flat-square) ![ChromaDB](https://img.shields.io/badge/ChromaDB-8FE3FF?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-8FE3FF?style=flat-square&logo=fastapi&logoColor=07152E) ![AutoGen](https://img.shields.io/badge/AutoGen-8FE3FF?style=flat-square) ![Groq](https://img.shields.io/badge/Groq-8FE3FF?style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8FE3FF?style=flat-square&logo=googlegemini&logoColor=07152E) ![Whisper](https://img.shields.io/badge/Whisper-8FE3FF?style=flat-square) ![Streamlit](https://img.shields.io/badge/Streamlit-8FE3FF?style=flat-square&logo=streamlit&logoColor=07152E)
+
+**Engineering and cloud**<br>
+![TypeScript](https://img.shields.io/badge/TypeScript-2F7FC4?style=flat-square&logo=typescript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-2F7FC4?style=flat-square&logo=nodedotjs&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2F7FC4?style=flat-square&logo=docker&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-2F7FC4?style=flat-square) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2F7FC4?style=flat-square&logo=githubactions&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-2F7FC4?style=flat-square&logo=huggingface&logoColor=white) ![Render](https://img.shields.io/badge/Render-2F7FC4?style=flat-square&logo=render&logoColor=white)
+
+## 📈 Activity
+
+<div align="center">
+<img width="100%" src="./profile-3d-contrib/profile-blueprint.svg" alt="3D contribution graph for Soumo444, rebuilt nightly"/>
+<img height="165" src="https://streak-stats.demolab.com/?user=Soumo444&hide_border=true&background=07152E&ring=8FE3FF&fire=4EF0C0&currStreakLabel=8FE3FF&currStreakNum=FFFFFF&sideNums=FFFFFF&sideLabels=A9D4EE&dates=7FA8C9&border_radius=16&stroke=1B4A75" alt="GitHub streak for Soumo444"/>
+</div>
+
+## 🤝 Connect
+
+Open to **Data Science, ML, GenAI and Analytics** roles.
+
+[LinkedIn](https://www.linkedin.com/in/soumojit444/) · [Email](mailto:soumo0155@gmail.com) · [GitHub](https://github.com/Soumo444)
+
+<img width="100%" src="assets/footer-winter.svg" alt="Data, decisions, delivery"/>
