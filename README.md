@@ -1,101 +1,47 @@
-<div align="center">
+import os, random
+random.seed(4)
 
-<img width="100%" src="assets/hero.svg" alt="Soumojit Sarkar — Data Science, Machine Learning and Agentic AI. I turn messy data into decisions and models into products people use."/>
+def snow(n,h,r,dur,op):
+    s=''
+    for _ in range(n):
+        x,y,d=random.randint(0,1200),random.randint(0,h),dur*random.uniform(.8,1.2)
+        c=f'<circle cx="{x}" cy="{y}" r="{r*random.uniform(.6,1.3):.1f}"/>'
+        s+=f'<g opacity="{op}"><g class="f" style="animation-duration:{d:.1f}s;animation-delay:-{random.uniform(0,d):.1f}s">{c}</g></g>'
+    return f'<g fill="#fff">{s}</g>'
 
-</div>
+def tree(x,y,s):
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 -90L-34 -20H0Z M0 -60L-42 15H0Z" fill="#2b6f86"/><path d="M0 -90L34 -20H0Z M0 -60L42 15H0Z" fill="#17475f"/><path d="M0 -90L-13 -62L0 -68L13 -62Z" fill="#eaf8ff"/></g>'
 
----
+def cube(x,y,s,d):
+    return f'<g transform="translate({x} {y}) scale({s})"><g class="b" style="animation-delay:-{d}s"><path d="M0 -50L50 -25L0 0L-50 -25Z" fill="#e6f9ff"/><path d="M-50 -25L0 0V56L-50 31Z" fill="#6cc7ee"/><path d="M50 -25L0 0V56L50 31Z" fill="#2f7fc4"/><path d="M-50 -25L0 0L50 -25M0 0V56" fill="none" stroke="#fff" opacity=".8"/></g></g>'
 
-<h2 id="about"><img src="https://img.shields.io/badge/ABOUT-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="About"></h2>
+def svg(h,title,body):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {h}" role="img" aria-label="{title}" font-family="'Segoe UI',Ubuntu,sans-serif">
+<style>.f{{animation:f linear infinite}}@keyframes f{{from{{transform:translate(0,-{h}px)}}50%{{transform:translate(18px,0)}}to{{transform:translate(0,{h}px)}}}}
+.b{{animation:b 5s ease-in-out infinite}}@keyframes b{{50%{{transform:translateY(-14px)}}}}
+.a{{animation:a 9s ease-in-out infinite alternate}}@keyframes a{{to{{transform:translateX(70px);opacity:.25}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07152e"/><stop offset="1" stop-color="#1b4a75"/></linearGradient>
+<filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="18"/></filter><clipPath id="c"><rect width="1200" height="{h}" rx="20"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1200" height="{h}" fill="url(#sky)"/>{body}</g></svg>'''
 
-Data science and AI builder in **Kolkata, India**. I take messy data, find the signal, and ship it as something people actually use — RAG apps, autonomous agents, ML models and decision-ready dashboards.
+hero = (
+ '<g filter="url(#blur)" fill="none" stroke-width="26" opacity=".55"><path class="a" d="M380 90Q620 0 800 80T1180 50" stroke="#4ef0c0"/><path class="a" style="animation-delay:-4s" d="M520 140Q760 60 940 120T1200 110" stroke="#8b7cf6"/></g>'
+ + snow(45,420,1.4,16,.6)
+ + '<path d="M0 330L190 205L330 300L520 215L700 320L900 190L1200 320V420H0Z" fill="#245a84"/><path d="M190 205L150 232L190 225L225 229ZM900 190L850 222L898 213L950 212ZM520 215L485 234L520 231L558 235Z" fill="#dff3ff"/>'
+ + '<path d="M0 350Q250 300 560 355T1200 330V420H0Z" fill="#a9d4ee"/>'
+ + tree(680,345,.8)+tree(735,362,1.1)+tree(1125,355,1.25)+tree(1070,340,.7)
+ + '<ellipse cx="920" cy="352" rx="125" ry="20" fill="#0b2a4a" opacity=".25"/>'
+ + cube(920,262,1.25,0)+cube(835,170,.55,1.6)+cube(1020,135,.7,3.1)
+ + '<path d="M0 385Q300 345 650 395T1200 375V420H0Z" fill="#f2fbff"/>'
+ + '<g fill="#fff"><text x="70" y="145" font-size="76" font-weight="800">Soumojit Sarkar</text><text x="72" y="198" font-size="24" fill="#8fe3ff">Data Science, Machine Learning and Agentic AI</text><text x="72" y="248" font-size="21">I turn messy data into decisions,</text><text x="72" y="277" font-size="21">and models into products people use.</text></g>'
+ + snow(40,420,3,9,.85))
 
-**12 projects** · **7 live builds** · **1 npm package** · **97.4% best classifier accuracy** · open to **Data Science, ML, GenAI & Analytics** roles.
+footer = (snow(35,170,2,8,.8)
+ + '<path d="M0 135Q300 95 600 135T1200 120V170H0Z" fill="#f2fbff"/>'
+ + tree(110,135,.75)+tree(165,142,.5)+tree(1040,138,.55)+tree(1100,130,.8)
+ + '<text x="600" y="75" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">Data, decisions, delivery</text>')
 
----
-
-<h2 id="featured-work"><img src="https://img.shields.io/badge/FEATURED_WORK-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="Featured work"></h2>
-
-Five projects that show the range — RAG, multi-agent systems, AI developer tooling, applied ML and business analytics.
-
-<a href="https://github.com/Soumo444/ncert-bio-tutor">
-  <img width="100%" src="assets/project-ncert-bio-tutor.svg" alt="NCERT Bio Tutor — a RAG study assistant that answers from 14 NCERT Biology books with chapter and page citations. 706 chunks, hit@6 1.00, MRR 0.974. FastAPI, ChromaDB, Gemini embeddings, Groq + Gemini. Live demo."/>
-</a>
-
-<div align="right"><sub><a href="https://github.com/Soumo444/ncert-bio-tutor"><b>Source</b></a> &nbsp;·&nbsp; <a href="https://ncert-bio-tutor.onrender.com"><b>Live demo ↗</b></a></sub></div>
-
-<a href="https://github.com/Soumo444/autogen-personal-assistant">
-  <img width="100%" src="assets/project-autogen-assistant.svg" alt="AutoGen Assistant — a multi-agent assistant that reads Gmail, books Calendar events, checks weather and searches the web. 4 tool agents, Google OAuth, Slack + API. AutoGen Magentic-One, FastAPI, OpenRouter. Live demo."/>
-</a>
-
-<div align="right"><sub><a href="https://github.com/Soumo444/autogen-personal-assistant"><b>Source</b></a> &nbsp;·&nbsp; <a href="https://autogen-assistant.onrender.com"><b>Live demo ↗</b></a></sub></div>
-
-<a href="https://github.com/Soumo444/ctx-gen">
-  <img width="100%" src="assets/project-ctx-gen.svg" alt="ctx-gen — scans any codebase and writes a token-optimized project-context.md for Cursor, Copilot and Claude. Published on npm, TypeScript, Node 18+."/>
-</a>
-
-<div align="right"><sub><a href="https://github.com/Soumo444/ctx-gen"><b>Source</b></a> &nbsp;·&nbsp; <a href="https://www.npmjs.com/package/@soumo444/ctx-gen"><b>npm ↗</b></a></sub></div>
-
-<a href="https://github.com/Soumo444/Flight-price-prediction">
-  <img width="100%" src="assets/project-flight-price.svg" alt="Flight Price Prediction — an XGBoost fare estimator trained on 300K flight records and shipped as a live Streamlit dashboard. R² 0.9509, MAE ₹2,553.91, 69 features. Live demo."/>
-</a>
-
-<div align="right"><sub><a href="https://github.com/Soumo444/Flight-price-prediction"><b>Source</b></a> &nbsp;·&nbsp; <a href="https://flight-price-prediction-444.streamlit.app/"><b>Live demo ↗</b></a></sub></div>
-
-<a href="https://github.com/Soumo444/Customer-Churn-Business-Analysis">
-  <img width="100%" src="assets/project-customer-churn.svg" alt="Customer Churn Intelligence — SQL KPIs, root-cause analysis and an XGBoost churn model behind a live Streamlit dashboard. 90% accuracy, 0.86 ROC-AUC, Power BI. Live demo."/>
-</a>
-
-<div align="right"><sub><a href="https://github.com/Soumo444/Customer-Churn-Business-Analysis"><b>Source</b></a> &nbsp;·&nbsp; <a href="https://customer-churn-business-analysis-vtb7gvwpkvhdrtjpddnz62.streamlit.app/"><b>Live demo ↗</b></a></sub></div>
-
----
-
-<h2 id="more-shipped"><img src="https://img.shields.io/badge/MORE_SHIPPED-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="More shipped"></h2>
-
-- **[DataCo Supply Chain Analytics](https://github.com/Soumo444/DataCo-Supply-Chain-Analytics)** — audited **180,519 orders** in Python and SQL, then built 12+ business queries and a 3-page Power BI suite that exposed a **54.82% late-delivery rate** and a profit-first growth plan. `Pandas` `MySQL` `Power BI`
-- **[AI Meeting Assistant](https://github.com/Soumo444/ai-meeting-assistant)** — turns any meeting recording into an executive summary, key decisions and action items with **Whisper large-v3 + GPT-OSS 120B**. `Python` `Groq` `Whisper` · [Live](https://ai-meeting-assistant-byz2.onrender.com)
-- **[Spam Email Detector](https://github.com/Soumo444/Spam_Email_Detector)** — TF-IDF + Multinomial Naive Bayes with **97.4% accuracy** and 100% spam precision, served by FastAPI behind a zero-setup web page. `scikit-learn` `FastAPI` · [Live API](https://spam-email-detector-vfib.onrender.com/docs)
-- **[Student Math Score Predictor](https://github.com/Soumo444/ml_project)** — end-to-end scikit-learn pipeline and Flask app, auto-deployed to **AWS Elastic Beanstalk** with CodePipeline and containerised on EC2/ECR. `scikit-learn` `Flask` `AWS` · [Live](http://Student-math-score-env.eba-2bxkhthf.ap-southeast-2.elasticbeanstalk.com/)
-- **[E-Commerce Sales Analytics](https://github.com/Soumo444/ecommerce-sales-analytics)** — Python + SQL analysis of **54.38K+ transactions** and **$158M net revenue**, delivered as an interactive Power BI dashboard. `Pandas` `SQL` `Power BI`
-- **[Zomato Bangalore Analysis](https://github.com/Soumo444/Zomato_Bangalore_Project)** — profiled **50K+ restaurants** with Python and Power BI to map pricing, ratings, online ordering and location demand. `Pandas` `Power BI`
-- **[FIFA World Cup 2026 Analysis](https://github.com/Soumo444/world-26-data-analysis)** — exploratory Python study of player, team, passing, defensive and market-value performance. `Pandas` `Matplotlib`
-
----
-
-<h2 id="toolkit"><img src="https://img.shields.io/badge/TOOLKIT-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="Toolkit"></h2>
-
-**Data science & ML**  
-![Python](https://img.shields.io/badge/Python-FFF7D6?style=for-the-badge&logo=python&logoColor=1C1917) ![SQL](https://img.shields.io/badge/SQL-FFF7D6?style=for-the-badge&logo=mysql&logoColor=1C1917) ![Pandas](https://img.shields.io/badge/Pandas-FFF7D6?style=for-the-badge&logo=pandas&logoColor=1C1917) ![NumPy](https://img.shields.io/badge/NumPy-FFF7D6?style=for-the-badge&logo=numpy&logoColor=1C1917) ![scikit-learn](https://img.shields.io/badge/scikit--learn-FFF7D6?style=for-the-badge&logo=scikitlearn&logoColor=1C1917) ![XGBoost](https://img.shields.io/badge/XGBoost-FFF7D6?style=for-the-badge) ![Power BI](https://img.shields.io/badge/Power_BI-FFF7D6?style=for-the-badge&logo=powerbi&logoColor=1C1917)
-
-**Generative AI & agents**  
-![RAG](https://img.shields.io/badge/RAG-FFF7D6?style=for-the-badge) ![ChromaDB](https://img.shields.io/badge/ChromaDB-FFF7D6?style=for-the-badge) ![FastAPI](https://img.shields.io/badge/FastAPI-FFF7D6?style=for-the-badge&logo=fastapi&logoColor=1C1917) ![AutoGen](https://img.shields.io/badge/AutoGen-FFF7D6?style=for-the-badge) ![Groq](https://img.shields.io/badge/Groq-FFF7D6?style=for-the-badge) ![Gemini](https://img.shields.io/badge/Gemini-FFF7D6?style=for-the-badge&logo=googlegemini&logoColor=1C1917) ![Whisper](https://img.shields.io/badge/Whisper-FFF7D6?style=for-the-badge) ![Streamlit](https://img.shields.io/badge/Streamlit-FFF7D6?style=for-the-badge&logo=streamlit&logoColor=1C1917)
-
-**Engineering & cloud**  
-![TypeScript](https://img.shields.io/badge/TypeScript-FFF7D6?style=for-the-badge&logo=typescript&logoColor=1C1917) ![Node.js](https://img.shields.io/badge/Node.js-FFF7D6?style=for-the-badge&logo=nodedotjs&logoColor=1C1917) ![Docker](https://img.shields.io/badge/Docker-FFF7D6?style=for-the-badge&logo=docker&logoColor=1C1917) ![AWS](https://img.shields.io/badge/AWS-FFF7D6?style=for-the-badge) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-FFF7D6?style=for-the-badge&logo=githubactions&logoColor=1C1917) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFF7D6?style=for-the-badge&logo=huggingface&logoColor=1C1917) ![Render](https://img.shields.io/badge/Render-FFF7D6?style=for-the-badge&logo=render&logoColor=1C1917)
-
----
-
-<h2 id="activity"><img src="https://img.shields.io/badge/ACTIVITY-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="Activity"></h2>
-
-<div align="center">
-
-<img width="100%" src="./profile-3d-contrib/profile-blueprint.svg" alt="Soumojit's 3D contribution graph — an isometric map of GitHub contributions generated nightly from real activity"/>
-
-<br/><br/>
-
-<img height="165" src="https://streak-stats.demolab.com/?user=Soumo444&hide_border=true&background=FFFDF6&ring=F59E0B&fire=FFB703&currStreakLabel=B45309&currStreakNum=1C1917&sideNums=1C1917&sideLabels=78716C&dates=A8A29E&border_radius=16&stroke=F1E3B8" alt="GitHub streak — current streak, longest streak and total contributions for Soumo444"/>
-
-<br/>
-<sub>3D contribution graph · rebuilt every night by GitHub Actions</sub>
-
-</div>
-
----
-
-<h2 id="connect"><img src="https://img.shields.io/badge/CONNECT-FFD60A?style=for-the-badge&labelColor=1C1917&label=%20" height="27" alt="Connect"></h2>
-
-Open to **Data Science, ML, GenAI and Analytics** roles — and always up for talking about data, RAG, agents or shipping side projects.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FFD60A?style=for-the-badge&logo=linkedin&logoColor=1C1917)](https://www.linkedin.com/in/soumojit444/) [![Email](https://img.shields.io/badge/Email-FFD60A?style=for-the-badge&logo=gmail&logoColor=1C1917)](mailto:soumo0155@gmail.com) [![GitHub](https://img.shields.io/badge/GitHub-FFD60A?style=for-the-badge&logo=github&logoColor=1C1917)](https://github.com/Soumo444)
-
-<img width="100%" src="assets/footer.svg" alt="Soumojit Sarkar — Data, Decisions, Delivery"/>
+os.makedirs('assets', exist_ok=True)
+open('assets/hero-winter.svg','w',encoding='utf-8').write(svg(420,'Soumojit Sarkar: Data Science, Machine Learning and Agentic AI',hero))
+open('assets/footer-winter.svg','w',encoding='utf-8').write(svg(170,'Data, decisions, delivery',footer))
